@@ -14,7 +14,7 @@ jobs:
   ci:
     uses: EagleViewEnt/.github/.github/workflows/reusable-dotnet-ci.yml@main
     with:
-      dotnet-version: '10.0.x'
+      dotnet-version: '11.0.x'
       build-configuration: 'Release'
       run-tests: true
       enable-code-coverage: true
