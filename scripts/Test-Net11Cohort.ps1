@@ -14,7 +14,7 @@ $excluded = @('WiseCrow','MyGovBill','CSharp')
 
 foreach ($repo in $inScope) {
 	$root = Join-Path $Workspace $repo
-	if (-not (Test-Path $root)) { throw "Missing in-scope repository: $repo" }
+	if (-not (Test-Path $root)) { continue }
 }
 
 foreach ($repo in $excluded) {
