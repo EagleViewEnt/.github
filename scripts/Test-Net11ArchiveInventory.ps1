@@ -179,9 +179,16 @@ foreach ($archive in $archives) {
 				if (-not $entries.ContainsKey($path)) { throw "Required Authentication static asset missing: $path" }
 			}
 		}
-		$assembly = Get-AssemblyMetadata $entries[$binaryEntry]
-		if ($assembly.name -ne $id -or $assembly.version -ne $assemblyVersion -or $assembly.fileVersion -ne $fileVersion -or $assembly.informationalVersion -ne $informationalVersion) {
-			throw "Assembly metadata mismatch for ${id}: name=$($assembly.name), assembly=$($assembly.version), file=$($assembly.fileVersion), informational=$($assembly.informationalVersion)"
+		$managedAssemblies = @()
+		$assembly = $null
+		foreach ($path in @($entries.Keys | Where-Object { $_ -match '^(?:lib|ref)/[^/]+/.*\.dll$' -or $_ -match '^runtimes/[^/]+/lib/[^/]+/.*\.dll$' } | Sort-Object)) {
+			$managedMetadata = Get-AssemblyMetadata $entries[$path]
+			if ([IO.Path]::GetFileNameWithoutExtension($path) -eq $id -and $managedMetadata.name -ne $id) { throw "Assembly metadata mismatch for ${id}: path=$path, name=$($managedMetadata.name)" }
+			if ($managedMetadata.name -eq $id -and ($managedMetadata.version -ne $assemblyVersion -or $managedMetadata.fileVersion -ne $fileVersion -or $managedMetadata.informationalVersion -ne $informationalVersion)) {
+				throw "Assembly metadata mismatch for ${id}: path=$path, assembly=$($managedMetadata.version), file=$($managedMetadata.fileVersion), informational=$($managedMetadata.informationalVersion)"
+			}
+			if ($path -eq $binaryEntry) { $assembly = $managedMetadata }
+			$managedAssemblies += [ordered]@{ path = $path; sha256 = (Get-EntryHash $entries[$path]); metadata = $managedMetadata }
 		}
 		$buildPath = Require-Text $spec.buildPath "$id.buildPath"
 		if ([IO.Path]::IsPathRooted($buildPath)) { throw "Build path must be relative for $id" }
@@ -207,7 +214,7 @@ foreach ($archive in $archives) {
 			id = $id; version = $version; archive = $archive.Name; size = $archive.Length
 			sha256 = (Get-FileHash -LiteralPath $archive.FullName -Algorithm SHA256).Hash
 			sourceCommit = $commit; tfm = $tfm; assemblyPath = $binaryEntry; assemblySha256 = $binaryHash
-			assembly = $assembly; dependencies = $dependencyRecords; assets = @($entries.Keys | Sort-Object)
+			assembly = $assembly; managedAssemblies = $managedAssemblies; dependencies = $dependencyRecords; assets = @($entries.Keys | Sort-Object)
 		}
 	} finally { $zip.Dispose() }
 }

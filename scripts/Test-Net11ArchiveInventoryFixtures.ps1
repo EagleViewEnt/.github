@@ -7,7 +7,7 @@ $validator = Join-Path $PSScriptRoot 'Test-Net11ArchiveInventory.ps1'
 $catalog = Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot '..\configuration\package-catalog-net11.json') | ConvertFrom-Json -AsHashtable
 
 function Invoke-Case {
-	param([string]$Name, [bool]$ExpectSuccess, [string]$Diagnostic, [string]$SourceRoot = $repository, [string]$PackageRoot = $packages, [string]$UpstreamRoot = $packages)
+	param([string]$Name, [bool]$ExpectSuccess, [string]$Diagnostic, [string]$SourceRoot = $repository, [string]$PackageRoot = $packages, [string]$UpstreamRoot = $packages, [string[]]$ExpectedManagedPaths = @())
 	$manifest = Join-Path $root ("manifest-" + [guid]::NewGuid().ToString('N') + '.json')
 	$output = @(& pwsh -NoProfile -File $validator -PackageDirectory $PackageRoot -PolicyPath $policyFile -RepositoryRoot $SourceRoot -BuildRoot $buildRoot -OutputManifest $manifest -UpstreamDirectory $UpstreamRoot 2>&1 | ForEach-Object { $_.ToString() })
 	$exitCode = $LASTEXITCODE
@@ -19,6 +19,10 @@ function Invoke-Case {
 	if ($ExpectSuccess) {
 		$result = Get-Content -Raw -LiteralPath $manifest | ConvertFrom-Json
 		if (@($result.packages).Count -ne $ids.Count) { throw "Fixture '$Name' returned an incomplete inventory." }
+		foreach ($expectedPath in $ExpectedManagedPaths) {
+			$matches = @($result.packages | ForEach-Object { $_.managedAssemblies } | Where-Object { $_.path -eq $expectedPath })
+			if ($matches.Count -ne 1 -or $matches[0].sha256 -notmatch '^[0-9A-F]{64}$') { throw "Fixture '$Name' omitted managed assembly evidence: $expectedPath" }
+		}
 	}
 	Write-Output "PASS $Name exit=$exitCode diagnostic=$Diagnostic"
 }
@@ -107,6 +111,32 @@ try {
 	[IO.File]::WriteAllBytes($binary, $originalBinary)
 	$first = Join-Path $packages "$($ids[0]).3.0.1.4.nupkg"
 	$firstBytes = [IO.File]::ReadAllBytes($first)
+	$referencePath = "ref/$($specs[0].tfm)/$($ids[0]).dll"
+	$runtimePath = "runtimes/win/lib/$($specs[0].tfm)/$($ids[0]).dll"
+	$zip = [IO.Compression.ZipFile]::Open($first, [IO.Compression.ZipArchiveMode]::Update)
+	try {
+		[IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $binary, $referencePath) | Out-Null
+		[IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $binary, $runtimePath) | Out-Null
+	} finally { $zip.Dispose() }
+	$specs[0].requiredAssets = @($referencePath, $runtimePath); Save-Policy
+	Invoke-Case 'valid reference and runtime assemblies' $true 'Archive inventory validated' $repository $packages $packages @($referencePath, $runtimePath)
+	[IO.File]::WriteAllBytes($first, $firstBytes)
+	Invoke-Case 'missing required reference assembly' $false 'Required asset missing'
+	$specs[0].requiredAssets = @(); Save-Policy
+	$wrongOutput = Join-Path $root 'wrong-version'
+	& dotnet build $project --configuration Release --no-restore --no-incremental --nologo --output $wrongOutput "-p:AssemblyName=$($ids[0])" '-p:AssemblyVersion=1.0.0.0' | Out-Null
+	if ($LASTEXITCODE -ne 0) { throw 'Fixture wrong-version assembly build failed.' }
+	$wrongBinary = Join-Path $wrongOutput "$($ids[0]).dll"
+	foreach ($assetPath in @($referencePath, $runtimePath)) {
+		$zip = [IO.Compression.ZipFile]::Open($first, [IO.Compression.ZipArchiveMode]::Update)
+		try { [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $wrongBinary, $assetPath) | Out-Null } finally { $zip.Dispose() }
+		Invoke-Case "wrong assembly version at $assetPath" $false 'Assembly metadata mismatch'
+		[IO.File]::WriteAllBytes($first, $firstBytes)
+	}
+	$zip = [IO.Compression.ZipFile]::Open($first, [IO.Compression.ZipArchiveMode]::Update)
+	try { [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, (Join-Path $buildRoot $specs[1].buildPath), $referencePath) | Out-Null } finally { $zip.Dispose() }
+	Invoke-Case 'wrong reference assembly identity' $false 'Assembly metadata mismatch'
+	[IO.File]::WriteAllBytes($first, $firstBytes)
 	$zip = [IO.Compression.ZipFile]::Open($first, [IO.Compression.ZipArchiveMode]::Update)
 	try {
 		$entry = $zip.GetEntry("$($ids[0]).nuspec")
