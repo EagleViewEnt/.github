@@ -113,9 +113,14 @@ try {
 	$firstBytes = [IO.File]::ReadAllBytes($first)
 	$referencePath = "ref/$($specs[0].tfm)/$($ids[0]).dll"
 	$runtimePath = "runtimes/win/lib/$($specs[0].tfm)/$($ids[0]).dll"
+	$referenceOutput = Join-Path $root 'reference-build'
+	& dotnet build $project --configuration Release --no-restore --no-incremental --nologo --output $referenceOutput "-p:AssemblyName=$($ids[0])" | Out-Null
+	if ($LASTEXITCODE -ne 0) { throw 'Fixture reference assembly build failed.' }
+	$referenceBinary = Join-Path $projectRoot "obj\Release\net11.0\ref\$($ids[0]).dll"
+	if (-not (Test-Path -LiteralPath $referenceBinary -PathType Leaf)) { throw 'Fixture reference assembly is missing.' }
 	$zip = [IO.Compression.ZipFile]::Open($first, [IO.Compression.ZipArchiveMode]::Update)
 	try {
-		[IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $binary, $referencePath) | Out-Null
+		[IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $referenceBinary, $referencePath) | Out-Null
 		[IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $binary, $runtimePath) | Out-Null
 	} finally { $zip.Dispose() }
 	$specs[0].requiredAssets = @($referencePath, $runtimePath); Save-Policy
