@@ -64,6 +64,40 @@ on:
         type: string
 
 jobs:
+  net11-standards:
+    name: .NET 11 repository declaration gates
+    if: contains(fromJSON('["EagleViewEnt/Utilities","EagleViewEnt/Blazor","EagleViewEnt/Hardware","EagleViewEnt/TaxStationPro","EagleViewEnt/MedShelf","EagleViewEnt/GoFishAnglers"]'), github.repository)
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout product
+        uses: actions/checkout@v4
+        with:
+          path: product
+
+      - name: Checkout standards
+        uses: actions/checkout@v4
+        with:
+          repository: EagleViewEnt/.github
+          ref: 57af4c9e8a150c745ccaf3785ab2c7f9296c822a
+          path: standards
+
+      - name: Setup .NET 11
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.100'
+
+      - name: Validate repository declarations
+        shell: pwsh
+        env:
+          PRODUCT_REPOSITORY: ${{ github.repository }}
+        run: |
+          $root = Join-Path $env:GITHUB_WORKSPACE 'product'
+          & .\standards\scripts\Test-Net11Cohort.ps1 -Repository $env:PRODUCT_REPOSITORY -RepositoryRoot $root
+          if (-not $?) { exit 1 }
+          & .\standards\scripts\Test-Net11Catalog.ps1 -Repository $env:PRODUCT_REPOSITORY -RepositoryRoot $root
+          if (-not $?) { exit 1 }
+
   # Auto-detect build mode from commit message or ref
   detect-mode:
     name: Detect Build Mode
@@ -157,8 +191,11 @@ jobs:
       org-name: ${{ inputs.org-name }}
 
   build:
-    needs: [setup, detect-mode, detect-changes]
-    if: always() && needs.setup.result == 'success'
+    needs: [setup, detect-mode, detect-changes, net11-standards]
+    if: >-
+      always() && needs.setup.result == 'success' &&
+      ((contains(fromJSON('["EagleViewEnt/Utilities","EagleViewEnt/Blazor","EagleViewEnt/Hardware","EagleViewEnt/TaxStationPro","EagleViewEnt/MedShelf","EagleViewEnt/GoFishAnglers"]'), github.repository) && needs.net11-standards.result == 'success') ||
+       (!contains(fromJSON('["EagleViewEnt/Utilities","EagleViewEnt/Blazor","EagleViewEnt/Hardware","EagleViewEnt/TaxStationPro","EagleViewEnt/MedShelf","EagleViewEnt/GoFishAnglers"]'), github.repository) && needs.net11-standards.result == 'skipped'))
     uses: ./.github/workflows/_build.yml
     # Reusable workflows receive no secrets implicitly. Without this the build job
     # authenticates with the per-run token only, which cannot read 'private' org

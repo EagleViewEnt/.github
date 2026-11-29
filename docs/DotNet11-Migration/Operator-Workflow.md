@@ -12,6 +12,8 @@ pwsh -NoProfile -File scripts\Test-Net11NegativeGates.ps1
 
 For a single allowlisted repository, pass `-Repository EagleViewEnt/Utilities -RepositoryRoot <root>` to either gate. Missing roots and project or catalog inputs fail. The fixture suite tests the gates; it does not inspect a live cohort. Source and catalog declaration scans do not validate evaluated project frameworks, resolved package graphs, archive contents or runtime binaries. Run those checks separately.
 
+The shared `dotnet-ci.yml` runs both declaration gates against the actual product checkout for the six allowlisted repositories and blocks their build if either fails. Other repositories are not included. The standards checkout is pinned to a specific immutable commit: when the catalog or gate changes, update that pin in the shared workflow in the same coordinated change. This gate is not an archive validator or permission to publish.
+
 ## Preview Package Update
 
 ```powershell
