@@ -113,7 +113,23 @@ jobs:
           "path=$($chosen.Name)" >> $env:GITHUB_OUTPUT
 
       - name: Restore dependencies
-        run: dotnet restore "${{ steps.sln.outputs.path }}"
+        shell: pwsh
+        run: |
+          dotnet restore "${{ steps.sln.outputs.path }}"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          # Incremental builds can select a test project whose helper project is not
+          # included in the solution. Restore every repository project explicitly so
+          # project.references and helper projects have project.assets.json as well.
+          Get-ChildItem -Recurse -Filter *.csproj -File |
+            Where-Object { $_.FullName -notmatch '\\(bin|obj)\\' } |
+            ForEach-Object {
+              dotnet restore $_.FullName
+              if ($LASTEXITCODE -ne 0) {
+                Write-Error "Restore failed for: $($_.FullName)"
+                exit $LASTEXITCODE
+              }
+            }
 
       # A test project missing from the solution is never built and never run, so it
       # rots silently while CI stays green - coverage that appears to exist but does
