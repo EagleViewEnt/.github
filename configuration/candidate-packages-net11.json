@@ -1,0 +1,22 @@
+{
+  "revision": "net11-candidate-2026-11-29-1",
+  "feed": "D:\\Development\\LocalPackages\\candidates-net11",
+  "cache": "D:\\Development\\_scratch\\_candidate-cache-net11",
+  "productionPublication": false,
+  "utilitiesVersion": "3.0.1-net11.20261129.1",
+  "blazorVersion": "6.0.6-net11.20261129.1",
+  "sourceCommits": {
+    "Utilities": "7799582",
+    "Blazor": "3ed1e73"
+  },
+  "candidatePackages": [
+    "EagleViewEnt.Utilities.*",
+    "EagleViewEnt.Blazor.*"
+  ],
+  "consumerRepositories": [
+    "Hardware",
+    "TaxStationPro",
+    "MedShelf",
+    "GoFishAnglers"
+  ]
+}

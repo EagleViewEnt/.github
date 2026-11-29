@@ -1,0 +1,47 @@
+{
+  "revision": "net11-cohort-2026-11-29",
+  "sdk": {
+    "version": "11.0.100",
+    "rollForward": "latestPatch",
+    "allowPrerelease": false
+  },
+  "framework": "net11.0",
+  "migrationRepositories": [
+    "EagleViewEnt/Utilities",
+    "EagleViewEnt/Hardware",
+    "EagleViewEnt/Blazor",
+    "EagleViewEnt/TaxStationPro",
+    "EagleViewEnt/MedShelf",
+    "EagleViewEnt/GoFishAnglers"
+  ],
+  "supportingRepositories": [
+    "EagleViewEnt/.github",
+    "EagleViewEnt/Shared",
+    "EagleViewEnt/repository-template-dotnet"
+  ],
+  "excludedRepositories": [
+    "EagleViewEnt/WiseCrow",
+    "EagleViewEnt/MyGovBill",
+    "EagleViewEnt/CSharp"
+  ],
+  "exceptions": {
+    "compilerHost": [
+      {
+        "repository": "EagleViewEnt/Utilities",
+        "project": "src/Analyzers/EagleViewEnt.Utilities.Analyzers.csproj",
+        "tfm": "netstandard2.0"
+      }
+    ],
+    "approvalRequired": [
+      {
+        "repository": "EagleViewEnt/Hardware",
+        "projects": [
+          "tools/EagleViewEnt.MeiMpostDiscovery/EagleViewEnt.MeiMpostDiscovery.csproj",
+          "tools/EagleViewEnt.MeiMpostDiscovery.Tests/EagleViewEnt.MeiMpostDiscovery.Tests.csproj"
+        ],
+        "tfm": "net48",
+        "disposition": "unresolved; retirement, archival, or approved modern alternative required"
+      }
+    ]
+  }
+}

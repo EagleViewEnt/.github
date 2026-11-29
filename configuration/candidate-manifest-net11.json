@@ -1,0 +1,1473 @@
+{
+  "revision": "net11-candidate-final-2026-11-29-1",
+  "feed": "D:\\Development\\LocalPackages\\candidates-net11",
+  "productionPublication": false,
+  "packages": [
+    {
+      "id": "EagleViewEnt.Blazor.Authentication",
+      "version": "6.0.6.3",
+      "path": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Blazor.Authentication.6.0.6.3.nupkg",
+      "bytes": 235833,
+      "sha256": "100DCF7CD8D6493F9AE3E15E81DBB0871C68C57E8803956070396E83AEE9B126",
+      "producer": "Blazor",
+      "commit": "387b1bc03c133d4f7253e8fc051df9f125c53211",
+      "tfmAssets": [
+        "net11.0"
+      ],
+      "dependencyGroups": [
+        {
+          "tfm": "net11.0",
+          "dependencies": [
+            {
+              "id": "EagleViewEnt.Blazor.RazorComponents",
+              "version": "6.0.6.3"
+            },
+            {
+              "id": "EagleViewEnt.Blazor.UI",
+              "version": "6.0.6.3"
+            },
+            {
+              "id": "FluentValidation",
+              "version": "12.2.0"
+            },
+            {
+              "id": "FluentValidation.DependencyInjectionExtensions",
+              "version": "12.2.0"
+            },
+            {
+              "id": "Microsoft.AspNetCore.Authentication.Google",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Microsoft.AspNetCore.Authentication.MicrosoftAccount",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Microsoft.AspNetCore.Components.Web",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Microsoft.EntityFrameworkCore.SqlServer",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Serilog",
+              "version": "4.4.0"
+            },
+            {
+              "id": "Ardalis.SmartEnum",
+              "version": "8.2.0"
+            },
+            {
+              "id": "EagleViewEnt.Utilities.Core",
+              "version": "3.0.1.3"
+            },
+            {
+              "id": "EagleViewEnt.Utilities.Logging",
+              "version": "3.0.1.3"
+            },
+            {
+              "id": "Microsoft.AspNetCore.Components",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Microsoft.AspNetCore.WebUtilities",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Microsoft.EntityFrameworkCore",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Microsoft.Extensions.DependencyInjection",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Microsoft.JSInterop",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Serilog.Sinks.Console",
+              "version": "6.1.1"
+            },
+            {
+              "id": "Serilog.Sinks.File",
+              "version": "7.0.0"
+            },
+            {
+              "id": "System.Security.Cryptography.Pkcs",
+              "version": "11.0.0"
+            },
+            {
+              "id": "System.Security.Cryptography.ProtectedData",
+              "version": "11.0.0"
+            }
+          ]
+        }
+      ],
+      "consumers": [
+        "Hardware",
+        "TaxStationPro",
+        "MedShelf",
+        "GoFishAnglers"
+      ],
+      "artifactType": "release-candidate",
+      "symbolsPath": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Blazor.Authentication.6.0.6.3.snupkg",
+      "contents": [
+        "_rels/.rels",
+        "[Content_Types].xml",
+        "build/EagleViewEnt.Blazor.Authentication.PackageAssets.json",
+        "build/EagleViewEnt.Blazor.Authentication.targets",
+        "build/Microsoft.AspNetCore.StaticWebAssets.targets",
+        "buildMultiTargeting/EagleViewEnt.Blazor.Authentication.targets",
+        "buildTransitive/EagleViewEnt.Blazor.Authentication.targets",
+        "CHANGELOG.md",
+        "docs/CONTRIBUTING.md",
+        "docs/GETTING-STARTED.md",
+        "docs/MIGRATION-HISTORY-IN-AUTH-SCHEMA.md",
+        "docs/MIGRATIONS-FIXED-SCHEMA-SEPARATION.md",
+        "docs/ROUTING-TROUBLESHOOTING.md",
+        "docs/SCHEMA-SEPARATION-GUIDE.md",
+        "EagleViewEnt.Blazor.Authentication.nuspec",
+        "lib/net11.0/EagleViewEnt.Blazor.Authentication.dll",
+        "lib/net11.0/EagleViewEnt.Blazor.Authentication.xml",
+        "package/services/metadata/core-properties/nuget.psmdcp",
+        "QUICKSTART.md",
+        "README.md",
+        "staticwebassets/background.png",
+        "staticwebassets/exampleJsInterop.js",
+        "staticwebassets/js/auth-login.js",
+        "staticwebassets/scss/_admin-users.scss",
+        "staticwebassets/scss/_auth-base.scss",
+        "staticwebassets/scss/_auth-dialog.scss",
+        "staticwebassets/scss/_authentication-layout.scss",
+        "staticwebassets/scss/_error-summary.scss",
+        "staticwebassets/scss/_evui-layers.scss",
+        "staticwebassets/scss/_forgot-password.scss",
+        "staticwebassets/scss/_loading-button.scss",
+        "staticwebassets/scss/_login.scss",
+        "staticwebassets/scss/_register.scss",
+        "staticwebassets/scss/_user-profile.scss",
+        "staticwebassets/scss/authentication.css",
+        "staticwebassets/scss/authentication.min.css",
+        "staticwebassets/scss/authentication.scss"
+      ]
+    },
+    {
+      "id": "EagleViewEnt.Blazor.JSInterop",
+      "version": "6.0.6.3",
+      "path": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Blazor.JSInterop.6.0.6.3.nupkg",
+      "bytes": 7118,
+      "sha256": "18CB204A9E9AEEB51C38BDF6B2972E6A84BAF2D82BAD8E114A3E27C673F1F771",
+      "producer": "Blazor",
+      "commit": "387b1bc03c133d4f7253e8fc051df9f125c53211",
+      "tfmAssets": [
+        "net11.0"
+      ],
+      "dependencyGroups": [
+        {
+          "tfm": "net11.0",
+          "dependencies": [
+            {
+              "id": "Microsoft.AspNetCore.Components",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Microsoft.JSInterop",
+              "version": "11.0.0"
+            }
+          ]
+        }
+      ],
+      "consumers": [
+        "Hardware",
+        "TaxStationPro",
+        "MedShelf",
+        "GoFishAnglers"
+      ],
+      "artifactType": "release-candidate",
+      "symbolsPath": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Blazor.JSInterop.6.0.6.3.snupkg",
+      "contents": [
+        "_rels/.rels",
+        "[Content_Types].xml",
+        "CHANGELOG.md",
+        "EagleViewEnt.Blazor.JSInterop.nuspec",
+        "lib/net11.0/EagleViewEnt.Blazor.JSInterop.dll",
+        "lib/net11.0/EagleViewEnt.Blazor.JSInterop.xml",
+        "package/services/metadata/core-properties/nuget.psmdcp",
+        "README.md"
+      ]
+    },
+    {
+      "id": "EagleViewEnt.Blazor.RazorComponents",
+      "version": "6.0.6.3",
+      "path": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Blazor.RazorComponents.6.0.6.3.nupkg",
+      "bytes": 126321,
+      "sha256": "C1B80A13046D8527565A1B44610DA92F90CA1A92BD17A8C8269AE6940371647F",
+      "producer": "Blazor",
+      "commit": "387b1bc03c133d4f7253e8fc051df9f125c53211",
+      "tfmAssets": [
+        "net11.0"
+      ],
+      "dependencyGroups": [
+        {
+          "tfm": "net11.0",
+          "dependencies": [
+            {
+              "id": "EagleViewEnt.Blazor.UI",
+              "version": "6.0.6.3"
+            },
+            {
+              "id": "EagleViewEnt.Utilities.Core",
+              "version": "3.0.1.3"
+            },
+            {
+              "id": "EagleViewEnt.Utilities.Logging",
+              "version": "3.0.1.3"
+            },
+            {
+              "id": "Microsoft.AspNetCore.Components.Web",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Ardalis.SmartEnum",
+              "version": "8.2.0"
+            },
+            {
+              "id": "Microsoft.AspNetCore.Components",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Microsoft.AspNetCore.WebUtilities",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Microsoft.Extensions.DependencyInjection",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Microsoft.JSInterop",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Serilog",
+              "version": "4.4.0"
+            },
+            {
+              "id": "Serilog.Sinks.Console",
+              "version": "6.1.1"
+            },
+            {
+              "id": "Serilog.Sinks.File",
+              "version": "7.0.0"
+            },
+            {
+              "id": "System.Security.Cryptography.ProtectedData",
+              "version": "11.0.0"
+            }
+          ]
+        }
+      ],
+      "consumers": [
+        "Hardware",
+        "TaxStationPro",
+        "MedShelf",
+        "GoFishAnglers"
+      ],
+      "artifactType": "release-candidate",
+      "symbolsPath": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Blazor.RazorComponents.6.0.6.3.snupkg",
+      "contents": [
+        "_rels/.rels",
+        "[Content_Types].xml",
+        "build/EagleViewEnt.Blazor.RazorComponents.PackageAssets.json",
+        "build/EagleViewEnt.Blazor.RazorComponents.targets",
+        "build/Microsoft.AspNetCore.StaticWebAssets.targets",
+        "buildMultiTargeting/EagleViewEnt.Blazor.RazorComponents.targets",
+        "buildTransitive/EagleViewEnt.Blazor.RazorComponents.targets",
+        "CHANGELOG.md",
+        "EagleViewEnt.Blazor.RazorComponents.nuspec",
+        "lib/net11.0/EagleViewEnt.Blazor.RazorComponents.dll",
+        "lib/net11.0/EagleViewEnt.Blazor.RazorComponents.xml",
+        "package/services/metadata/core-properties/nuget.psmdcp",
+        "README.md",
+        "staticwebassets/assets/img/background.png",
+        "staticwebassets/assets/js/razor-component.js",
+        "staticwebassets/assets/js/tab-panel.js",
+        "staticwebassets/EagleViewEnt.Blazor.RazorComponents.4k44n3q89o.bundle.scp.css",
+        "staticwebassets/scss/carousel.css",
+        "staticwebassets/scss/carousel.min.css",
+        "staticwebassets/scss/dialog.css",
+        "staticwebassets/scss/dialog.min.css",
+        "staticwebassets/scss/radio-btn.css",
+        "staticwebassets/scss/radio-btn.min.css",
+        "staticwebassets/scss/razor-components-all.css",
+        "staticwebassets/scss/razor-components-all.min.css",
+        "staticwebassets/scss/tab-panel.css",
+        "staticwebassets/scss/tab-panel.min.css"
+      ]
+    },
+    {
+      "id": "EagleViewEnt.Blazor.UI",
+      "version": "6.0.6.3",
+      "path": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Blazor.UI.6.0.6.3.nupkg",
+      "bytes": 4001494,
+      "sha256": "79006A2C7747ADFAE66E14CBC37FBF738601ABAF3F8640254F9347422F59C67A",
+      "producer": "Blazor",
+      "commit": "387b1bc03c133d4f7253e8fc051df9f125c53211",
+      "tfmAssets": [
+        "net11.0"
+      ],
+      "dependencyGroups": [
+        {
+          "tfm": "net11.0",
+          "dependencies": [
+            {
+              "id": "Microsoft.AspNetCore.Components.Web",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Microsoft.AspNetCore.Components",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Microsoft.Extensions.DependencyInjection",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Microsoft.JSInterop",
+              "version": "11.0.0"
+            }
+          ]
+        }
+      ],
+      "consumers": [
+        "Hardware",
+        "TaxStationPro",
+        "MedShelf",
+        "GoFishAnglers"
+      ],
+      "artifactType": "release-candidate",
+      "symbolsPath": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Blazor.UI.6.0.6.3.snupkg",
+      "contents": [
+        "_rels/.rels",
+        "[Content_Types].xml",
+        "build/EagleViewEnt.Blazor.UI.PackageAssets.json",
+        "build/EagleViewEnt.Blazor.UI.targets",
+        "build/Microsoft.AspNetCore.StaticWebAssets.targets",
+        "buildMultiTargeting/EagleViewEnt.Blazor.UI.targets",
+        "buildTransitive/EagleViewEnt.Blazor.UI.targets",
+        "CHANGELOG.md",
+        "EagleViewEnt.Blazor.UI.nuspec",
+        "lib/net11.0/EagleViewEnt.Blazor.UI.dll",
+        "lib/net11.0/EagleViewEnt.Blazor.UI.xml",
+        "package/services/metadata/core-properties/nuget.psmdcp",
+        "README.md",
+        "staticwebassets/assets/textures/dark-marble.png",
+        "staticwebassets/assets/textures/light-marble.png",
+        "staticwebassets/scss/blazor-ui-core.css",
+        "staticwebassets/scss/blazor-ui-core.min.css",
+        "staticwebassets/scss/themes/bluestone.css",
+        "staticwebassets/scss/themes/bluestone.min.css",
+        "staticwebassets/scss/themes/foundry.css",
+        "staticwebassets/scss/themes/foundry.min.css",
+        "staticwebassets/scss/themes/glass.css",
+        "staticwebassets/scss/themes/glass.min.css",
+        "staticwebassets/scss/themes/marble.css",
+        "staticwebassets/scss/themes/marble.min.css",
+        "staticwebassets/scss/themes/phosphor.css",
+        "staticwebassets/scss/themes/phosphor.min.css"
+      ]
+    },
+    {
+      "id": "EagleViewEnt.Utilities.Core",
+      "version": "3.0.1.3",
+      "path": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Utilities.Core.3.0.1.3.nupkg",
+      "bytes": 112213,
+      "sha256": "F516A1A465275ED1EE08C92784BAD66061FFAA908901120021DF00B5FE9B3377",
+      "producer": "Utilities",
+      "commit": "6a206fa524e37eaaa40de3c28f5efabcadf5d27",
+      "tfmAssets": [
+        "net11.0"
+      ],
+      "dependencyGroups": [
+        {
+          "tfm": "net11.0",
+          "dependencies": [
+            {
+              "id": "Ardalis.SmartEnum",
+              "version": "8.2.0"
+            },
+            {
+              "id": "Microsoft.AspNetCore.Components",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Microsoft.AspNetCore.WebUtilities",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Serilog",
+              "version": "4.4.0"
+            },
+            {
+              "id": "System.Security.Cryptography.ProtectedData",
+              "version": "11.0.0"
+            }
+          ]
+        }
+      ],
+      "consumers": [
+        "Blazor",
+        "Hardware",
+        "TaxStationPro",
+        "MedShelf",
+        "GoFishAnglers"
+      ],
+      "artifactType": "release-candidate",
+      "symbolsPath": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Utilities.Core.3.0.1.3.snupkg",
+      "contents": [
+        "_rels/.rels",
+        "[Content_Types].xml",
+        "EagleViewEnt.Utilities.Core.nuspec",
+        "lib/net11.0/EagleViewEnt.Utilities.Core.dll",
+        "lib/net11.0/EagleViewEnt.Utilities.Core.pdb",
+        "lib/net11.0/EagleViewEnt.Utilities.Core.xml",
+        "package/services/metadata/core-properties/nuget.psmdcp",
+        "README.md"
+      ]
+    },
+    {
+      "id": "EagleViewEnt.Utilities.EFCore",
+      "version": "3.0.1.3",
+      "path": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Utilities.EFCore.3.0.1.3.nupkg",
+      "bytes": 50583,
+      "sha256": "EF4921E0818BA61BB303A2865969D4A48712BCA6D472673BDF288C99D3EF30E5",
+      "producer": "Utilities",
+      "commit": "6a206fa524e37eaaa40de3c28f5efabcadf5d27",
+      "tfmAssets": [
+        "net11.0"
+      ],
+      "dependencyGroups": [
+        {
+          "tfm": "net11.0",
+          "dependencies": [
+            {
+              "id": "EagleViewEnt.Utilities.Core",
+              "version": "3.0.1.3"
+            },
+            {
+              "id": "EagleViewEnt.Utilities.Financial",
+              "version": "3.0.1.3"
+            },
+            {
+              "id": "EagleViewEnt.Utilities.Serialization.Json",
+              "version": "3.0.1.3"
+            },
+            {
+              "id": "Microsoft.AspNetCore.Components",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Microsoft.EntityFrameworkCore",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Microsoft.EntityFrameworkCore.SqlServer",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Serilog",
+              "version": "4.4.0"
+            },
+            {
+              "id": "Ardalis.SmartEnum",
+              "version": "8.2.0"
+            },
+            {
+              "id": "Microsoft.AspNetCore.WebUtilities",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Microsoft.Extensions.DependencyInjection",
+              "version": "11.0.0"
+            },
+            {
+              "id": "System.Security.Cryptography.Pkcs",
+              "version": "11.0.0"
+            },
+            {
+              "id": "System.Security.Cryptography.ProtectedData",
+              "version": "11.0.0"
+            }
+          ]
+        }
+      ],
+      "consumers": [
+        "Blazor",
+        "Hardware",
+        "TaxStationPro",
+        "MedShelf",
+        "GoFishAnglers"
+      ],
+      "artifactType": "release-candidate",
+      "symbolsPath": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Utilities.EFCore.3.0.1.3.snupkg",
+      "contents": [
+        "_rels/.rels",
+        "[Content_Types].xml",
+        "EagleViewEnt.Utilities.EFCore.nuspec",
+        "lib/net11.0/EagleViewEnt.Utilities.EFCore.dll",
+        "lib/net11.0/EagleViewEnt.Utilities.EFCore.pdb",
+        "lib/net11.0/EagleViewEnt.Utilities.EFCore.xml",
+        "package/services/metadata/core-properties/nuget.psmdcp",
+        "README.md"
+      ]
+    },
+    {
+      "id": "EagleViewEnt.Utilities.Encryption",
+      "version": "3.0.1.3",
+      "path": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Utilities.Encryption.3.0.1.3.nupkg",
+      "bytes": 33828,
+      "sha256": "DF4E89BBFAE16B513468CA8C965E4C3344DA964A69A51F5C309368D7C7C0B2A4",
+      "producer": "Utilities",
+      "commit": "6a206fa524e37eaaa40de3c28f5efabcadf5d27",
+      "tfmAssets": [
+        "net11.0"
+      ],
+      "dependencyGroups": [
+        {
+          "tfm": "net11.0",
+          "dependencies": [
+            {
+              "id": "System.Security.Cryptography.ProtectedData",
+              "version": "11.0.0"
+            }
+          ]
+        }
+      ],
+      "consumers": [
+        "Blazor",
+        "Hardware",
+        "TaxStationPro",
+        "MedShelf",
+        "GoFishAnglers"
+      ],
+      "artifactType": "release-candidate",
+      "symbolsPath": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Utilities.Encryption.3.0.1.3.snupkg",
+      "contents": [
+        "_rels/.rels",
+        "[Content_Types].xml",
+        "EagleViewEnt.Utilities.Encryption.nuspec",
+        "lib/net11.0/EagleViewEnt.Utilities.Encryption.dll",
+        "lib/net11.0/EagleViewEnt.Utilities.Encryption.pdb",
+        "lib/net11.0/EagleViewEnt.Utilities.Encryption.xml",
+        "package/services/metadata/core-properties/nuget.psmdcp",
+        "README.md"
+      ]
+    },
+    {
+      "id": "EagleViewEnt.Utilities.External",
+      "version": "3.0.1.3",
+      "path": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Utilities.External.3.0.1.3.nupkg",
+      "bytes": 30528,
+      "sha256": "659E29ED57F5CDD3C80EF79E70E803409B9CDC00C7F1099AF87C4BAD660EE846",
+      "producer": "Utilities",
+      "commit": "6a206fa524e37eaaa40de3c28f5efabcadf5d27",
+      "tfmAssets": [
+        "net11.0"
+      ],
+      "dependencyGroups": [
+        {
+          "tfm": "net11.0",
+          "dependencies": [
+            {
+              "id": "EagleViewEnt.Utilities.Core",
+              "version": "3.0.1.3"
+            },
+            {
+              "id": "EagleViewEnt.Utilities.Serialization.Json",
+              "version": "3.0.1.3"
+            },
+            {
+              "id": "Ardalis.SmartEnum",
+              "version": "8.2.0"
+            },
+            {
+              "id": "Microsoft.AspNetCore.Components",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Microsoft.AspNetCore.WebUtilities",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Serilog",
+              "version": "4.4.0"
+            },
+            {
+              "id": "System.Security.Cryptography.ProtectedData",
+              "version": "11.0.0"
+            }
+          ]
+        }
+      ],
+      "consumers": [
+        "Blazor",
+        "Hardware",
+        "TaxStationPro",
+        "MedShelf",
+        "GoFishAnglers"
+      ],
+      "artifactType": "release-candidate",
+      "symbolsPath": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Utilities.External.3.0.1.3.snupkg",
+      "contents": [
+        "_rels/.rels",
+        "[Content_Types].xml",
+        "EagleViewEnt.Utilities.External.nuspec",
+        "lib/net11.0/EagleViewEnt.Utilities.External.dll",
+        "lib/net11.0/EagleViewEnt.Utilities.External.pdb",
+        "lib/net11.0/EagleViewEnt.Utilities.External.xml",
+        "package/services/metadata/core-properties/nuget.psmdcp",
+        "README.md"
+      ]
+    },
+    {
+      "id": "EagleViewEnt.Utilities.Financial",
+      "version": "3.0.1.3",
+      "path": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Utilities.Financial.3.0.1.3.nupkg",
+      "bytes": 70810,
+      "sha256": "EB4A2EEC2F3A1146B09465637F83D0E669DEB48236E84D7B0BE6E405A190009C",
+      "producer": "Utilities",
+      "commit": "6a206fa524e37eaaa40de3c28f5efabcadf5d27",
+      "tfmAssets": [
+        "net11.0"
+      ],
+      "dependencyGroups": [
+        {
+          "tfm": "net11.0",
+          "dependencies": [
+            {
+              "id": "EagleViewEnt.Utilities.Core",
+              "version": "3.0.1.3"
+            },
+            {
+              "id": "EagleViewEnt.Utilities.Encryption",
+              "version": "3.0.1.3"
+            },
+            {
+              "id": "Ardalis.SmartEnum",
+              "version": "8.2.0"
+            },
+            {
+              "id": "Microsoft.EntityFrameworkCore",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Microsoft.AspNetCore.Components",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Microsoft.AspNetCore.WebUtilities",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Microsoft.Extensions.DependencyInjection",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Serilog",
+              "version": "4.4.0"
+            },
+            {
+              "id": "System.Security.Cryptography.ProtectedData",
+              "version": "11.0.0"
+            }
+          ]
+        }
+      ],
+      "consumers": [
+        "Blazor",
+        "Hardware",
+        "TaxStationPro",
+        "MedShelf",
+        "GoFishAnglers"
+      ],
+      "artifactType": "release-candidate",
+      "symbolsPath": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Utilities.Financial.3.0.1.3.snupkg",
+      "contents": [
+        "_rels/.rels",
+        "[Content_Types].xml",
+        "EagleViewEnt.Utilities.Financial.nuspec",
+        "lib/net11.0/EagleViewEnt.Utilities.Financial.dll",
+        "lib/net11.0/EagleViewEnt.Utilities.Financial.pdb",
+        "lib/net11.0/EagleViewEnt.Utilities.Financial.xml",
+        "package/services/metadata/core-properties/nuget.psmdcp",
+        "README.md"
+      ]
+    },
+    {
+      "id": "EagleViewEnt.Utilities.IO.Core",
+      "version": "3.0.1.3",
+      "path": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Utilities.IO.Core.3.0.1.3.nupkg",
+      "bytes": 15299,
+      "sha256": "77369FD66305E878C1ECBA6C3FAB9C6042DCC51404F04FD0F87DA8CDB313A154",
+      "producer": "Utilities",
+      "commit": "6a206fa524e37eaaa40de3c28f5efabcadf5d27",
+      "tfmAssets": [
+        "net11.0"
+      ],
+      "dependencyGroups": [
+        {
+          "tfm": "net11.0",
+          "dependencies": []
+        }
+      ],
+      "consumers": [
+        "Blazor",
+        "Hardware",
+        "TaxStationPro",
+        "MedShelf",
+        "GoFishAnglers"
+      ],
+      "artifactType": "release-candidate",
+      "symbolsPath": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Utilities.IO.Core.3.0.1.3.snupkg",
+      "contents": [
+        "_rels/.rels",
+        "[Content_Types].xml",
+        "EagleViewEnt.Utilities.IO.Core.nuspec",
+        "lib/net11.0/EagleViewEnt.Utilities.IO.Core.dll",
+        "lib/net11.0/EagleViewEnt.Utilities.IO.Core.pdb",
+        "lib/net11.0/EagleViewEnt.Utilities.IO.Core.xml",
+        "package/services/metadata/core-properties/nuget.psmdcp",
+        "README.md"
+      ]
+    },
+    {
+      "id": "EagleViewEnt.Utilities.IO.Infrastructure",
+      "version": "3.0.1.3",
+      "path": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Utilities.IO.Infrastructure.3.0.1.3.nupkg",
+      "bytes": 26642,
+      "sha256": "85EC0CFDEFB587D234A7D82C8A56BDC44E9794F4645B4CF05669F2319178A694",
+      "producer": "Utilities",
+      "commit": "6a206fa524e37eaaa40de3c28f5efabcadf5d27",
+      "tfmAssets": [
+        "net11.0"
+      ],
+      "dependencyGroups": [
+        {
+          "tfm": "net11.0",
+          "dependencies": [
+            {
+              "id": "EagleViewEnt.Utilities.IO.Core",
+              "version": "3.0.1.3"
+            },
+            {
+              "id": "FluentFTP",
+              "version": "55.1.0"
+            },
+            {
+              "id": "OneOf",
+              "version": "3.0.271"
+            },
+            {
+              "id": "SSH.NET",
+              "version": "2026.0.0"
+            },
+            {
+              "id": "Serilog",
+              "version": "4.4.0"
+            }
+          ]
+        }
+      ],
+      "consumers": [
+        "Blazor",
+        "Hardware",
+        "TaxStationPro",
+        "MedShelf",
+        "GoFishAnglers"
+      ],
+      "artifactType": "release-candidate",
+      "symbolsPath": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Utilities.IO.Infrastructure.3.0.1.3.snupkg",
+      "contents": [
+        "_rels/.rels",
+        "[Content_Types].xml",
+        "EagleViewEnt.Utilities.IO.Infrastructure.nuspec",
+        "lib/net11.0/EagleViewEnt.Utilities.IO.Infrastructure.dll",
+        "lib/net11.0/EagleViewEnt.Utilities.IO.Infrastructure.pdb",
+        "lib/net11.0/EagleViewEnt.Utilities.IO.Infrastructure.xml",
+        "package/services/metadata/core-properties/nuget.psmdcp",
+        "README.md"
+      ]
+    },
+    {
+      "id": "EagleViewEnt.Utilities.Localization",
+      "version": "3.0.1.3",
+      "path": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Utilities.Localization.3.0.1.3.nupkg",
+      "bytes": 27229,
+      "sha256": "9DE6E13154DF961CB2452C5773EABB644C72AEFF2CF9E528B027F6F202502A2D",
+      "producer": "Utilities",
+      "commit": "6a206fa524e37eaaa40de3c28f5efabcadf5d27",
+      "tfmAssets": [
+        "net11.0"
+      ],
+      "dependencyGroups": [
+        {
+          "tfm": "net11.0",
+          "dependencies": [
+            {
+              "id": "AKSoftware.Localization.MultiLanguages",
+              "version": "6.1.0"
+            },
+            {
+              "id": "Microsoft.AspNetCore.Components",
+              "version": "11.0.0"
+            }
+          ]
+        }
+      ],
+      "consumers": [
+        "Blazor",
+        "Hardware",
+        "TaxStationPro",
+        "MedShelf",
+        "GoFishAnglers"
+      ],
+      "artifactType": "release-candidate",
+      "symbolsPath": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Utilities.Localization.3.0.1.3.snupkg",
+      "contents": [
+        "_rels/.rels",
+        "[Content_Types].xml",
+        "EagleViewEnt.Utilities.Localization.nuspec",
+        "lib/net11.0/EagleViewEnt.Utilities.Localization.dll",
+        "lib/net11.0/EagleViewEnt.Utilities.Localization.pdb",
+        "lib/net11.0/EagleViewEnt.Utilities.Localization.xml",
+        "package/services/metadata/core-properties/nuget.psmdcp",
+        "README.md"
+      ]
+    },
+    {
+      "id": "EagleViewEnt.Utilities.Logging",
+      "version": "3.0.1.3",
+      "path": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Utilities.Logging.3.0.1.3.nupkg",
+      "bytes": 27588,
+      "sha256": "CF45BEB8DCC56E90C0B5F7DECA70723A43AFCC25B6A15302E79EEC621C4C4E8D",
+      "producer": "Utilities",
+      "commit": "6a206fa524e37eaaa40de3c28f5efabcadf5d27",
+      "tfmAssets": [
+        "net11.0"
+      ],
+      "dependencyGroups": [
+        {
+          "tfm": "net11.0",
+          "dependencies": [
+            {
+              "id": "Serilog",
+              "version": "4.4.0"
+            },
+            {
+              "id": "Serilog.AspNetCore",
+              "version": "10.0.0"
+            },
+            {
+              "id": "Serilog.Settings.Configuration",
+              "version": "10.0.1"
+            },
+            {
+              "id": "Serilog.Sinks.Console",
+              "version": "6.1.1"
+            },
+            {
+              "id": "Serilog.Sinks.File",
+              "version": "7.0.0"
+            }
+          ]
+        }
+      ],
+      "consumers": [
+        "Blazor",
+        "Hardware",
+        "TaxStationPro",
+        "MedShelf",
+        "GoFishAnglers"
+      ],
+      "artifactType": "release-candidate",
+      "symbolsPath": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Utilities.Logging.3.0.1.3.snupkg",
+      "contents": [
+        "_rels/.rels",
+        "[Content_Types].xml",
+        "EagleViewEnt.Utilities.Logging.nuspec",
+        "lib/net11.0/EagleViewEnt.Utilities.Logging.dll",
+        "lib/net11.0/EagleViewEnt.Utilities.Logging.pdb",
+        "lib/net11.0/EagleViewEnt.Utilities.Logging.xml",
+        "package/services/metadata/core-properties/nuget.psmdcp",
+        "README.md"
+      ]
+    },
+    {
+      "id": "EagleViewEnt.Utilities.Mapping",
+      "version": "3.0.1.3",
+      "path": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Utilities.Mapping.3.0.1.3.nupkg",
+      "bytes": 26785,
+      "sha256": "D929E5CD92310174EF5BBD6BC5075A1D172A379A8B542024979A4DAD427C5DBE",
+      "producer": "Utilities",
+      "commit": "6a206fa524e37eaaa40de3c28f5efabcadf5d27",
+      "tfmAssets": [
+        "net11.0"
+      ],
+      "dependencyGroups": [
+        {
+          "tfm": "net11.0",
+          "dependencies": [
+            {
+              "id": "EagleViewEnt.Utilities.Core",
+              "version": "3.0.1.3"
+            },
+            {
+              "id": "EagleViewEnt.Utilities.Serialization.Json",
+              "version": "3.0.1.3"
+            },
+            {
+              "id": "Serilog",
+              "version": "4.4.0"
+            },
+            {
+              "id": "Ardalis.SmartEnum",
+              "version": "8.2.0"
+            },
+            {
+              "id": "Microsoft.AspNetCore.Components",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Microsoft.AspNetCore.WebUtilities",
+              "version": "11.0.0"
+            },
+            {
+              "id": "System.Security.Cryptography.ProtectedData",
+              "version": "11.0.0"
+            }
+          ]
+        }
+      ],
+      "consumers": [
+        "Blazor",
+        "Hardware",
+        "TaxStationPro",
+        "MedShelf",
+        "GoFishAnglers"
+      ],
+      "artifactType": "release-candidate",
+      "symbolsPath": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Utilities.Mapping.3.0.1.3.snupkg",
+      "contents": [
+        "_rels/.rels",
+        "[Content_Types].xml",
+        "EagleViewEnt.Utilities.Mapping.nuspec",
+        "lib/net11.0/EagleViewEnt.Utilities.Mapping.dll",
+        "lib/net11.0/EagleViewEnt.Utilities.Mapping.pdb",
+        "lib/net11.0/EagleViewEnt.Utilities.Mapping.xml",
+        "package/services/metadata/core-properties/nuget.psmdcp",
+        "README.md"
+      ]
+    },
+    {
+      "id": "EagleViewEnt.Utilities.Media",
+      "version": "3.0.1.3",
+      "path": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Utilities.Media.3.0.1.3.nupkg",
+      "bytes": 48528,
+      "sha256": "A42F7E366BB7EACE116726C1FCF83DCFCC76A88E71C43A665AAC26DAD71B292F",
+      "producer": "Utilities",
+      "commit": "6a206fa524e37eaaa40de3c28f5efabcadf5d27",
+      "tfmAssets": [
+        "net11.0"
+      ],
+      "dependencyGroups": [
+        {
+          "tfm": "net11.0",
+          "dependencies": [
+            {
+              "id": "EagleViewEnt.Utilities.Core",
+              "version": "3.0.1.3"
+            },
+            {
+              "id": "Magick.NET-Q16-AnyCPU",
+              "version": "15.0.0"
+            },
+            {
+              "id": "Serilog",
+              "version": "4.4.0"
+            },
+            {
+              "id": "Ardalis.SmartEnum",
+              "version": "8.2.0"
+            },
+            {
+              "id": "Microsoft.AspNetCore.Components",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Microsoft.AspNetCore.WebUtilities",
+              "version": "11.0.0"
+            },
+            {
+              "id": "System.Security.Cryptography.ProtectedData",
+              "version": "11.0.0"
+            }
+          ]
+        }
+      ],
+      "consumers": [
+        "Blazor",
+        "Hardware",
+        "TaxStationPro",
+        "MedShelf",
+        "GoFishAnglers"
+      ],
+      "artifactType": "release-candidate",
+      "symbolsPath": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Utilities.Media.3.0.1.3.snupkg",
+      "contents": [
+        "_rels/.rels",
+        "[Content_Types].xml",
+        "EagleViewEnt.Utilities.Media.nuspec",
+        "lib/net11.0/EagleViewEnt.Utilities.Media.dll",
+        "lib/net11.0/EagleViewEnt.Utilities.Media.pdb",
+        "lib/net11.0/EagleViewEnt.Utilities.Media.xml",
+        "package/services/metadata/core-properties/nuget.psmdcp",
+        "README.md"
+      ]
+    },
+    {
+      "id": "EagleViewEnt.Utilities.Security",
+      "version": "3.0.1.3",
+      "path": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Utilities.Security.3.0.1.3.nupkg",
+      "bytes": 11639,
+      "sha256": "46DF4E32159FDB0E2A5274A3B1879A273B4D93C19FDB45172ED635ADA648F60D",
+      "producer": "Utilities",
+      "commit": "6a206fa524e37eaaa40de3c28f5efabcadf5d27",
+      "tfmAssets": [
+        "net11.0"
+      ],
+      "dependencyGroups": [
+        {
+          "tfm": "net11.0",
+          "dependencies": []
+        }
+      ],
+      "consumers": [
+        "Blazor",
+        "Hardware",
+        "TaxStationPro",
+        "MedShelf",
+        "GoFishAnglers"
+      ],
+      "artifactType": "release-candidate",
+      "symbolsPath": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Utilities.Security.3.0.1.3.snupkg",
+      "contents": [
+        "_rels/.rels",
+        "[Content_Types].xml",
+        "EagleViewEnt.Utilities.Security.nuspec",
+        "lib/net11.0/EagleViewEnt.Utilities.Security.dll",
+        "lib/net11.0/EagleViewEnt.Utilities.Security.pdb",
+        "lib/net11.0/EagleViewEnt.Utilities.Security.xml",
+        "package/services/metadata/core-properties/nuget.psmdcp"
+      ]
+    },
+    {
+      "id": "EagleViewEnt.Utilities.Serialization.Json",
+      "version": "3.0.1.3",
+      "path": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Utilities.Serialization.Json.3.0.1.3.nupkg",
+      "bytes": 33194,
+      "sha256": "8FA8B4E0C8C17B96E789FFF07A9EFE9753A1E039F1C1C4202472E98E6C19C571",
+      "producer": "Utilities",
+      "commit": "6a206fa524e37eaaa40de3c28f5efabcadf5d27",
+      "tfmAssets": [
+        "net11.0"
+      ],
+      "dependencyGroups": [
+        {
+          "tfm": "net11.0",
+          "dependencies": [
+            {
+              "id": "EagleViewEnt.Utilities.Core",
+              "version": "3.0.1.3"
+            },
+            {
+              "id": "Ardalis.SmartEnum",
+              "version": "8.2.0"
+            },
+            {
+              "id": "Microsoft.AspNetCore.Components",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Microsoft.AspNetCore.WebUtilities",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Serilog",
+              "version": "4.4.0"
+            },
+            {
+              "id": "System.Security.Cryptography.ProtectedData",
+              "version": "11.0.0"
+            }
+          ]
+        }
+      ],
+      "consumers": [
+        "Blazor",
+        "Hardware",
+        "TaxStationPro",
+        "MedShelf",
+        "GoFishAnglers"
+      ],
+      "artifactType": "release-candidate",
+      "symbolsPath": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Utilities.Serialization.Json.3.0.1.3.snupkg",
+      "contents": [
+        "_rels/.rels",
+        "[Content_Types].xml",
+        "EagleViewEnt.Utilities.Serialization.Json.nuspec",
+        "lib/net11.0/EagleViewEnt.Utilities.Serialization.Json.dll",
+        "lib/net11.0/EagleViewEnt.Utilities.Serialization.Json.pdb",
+        "lib/net11.0/EagleViewEnt.Utilities.Serialization.Json.xml",
+        "package/services/metadata/core-properties/nuget.psmdcp",
+        "README.md"
+      ]
+    },
+    {
+      "id": "EagleViewEnt.Utilities.Serialization.Xml",
+      "version": "3.0.1.3",
+      "path": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Utilities.Serialization.Xml.3.0.1.3.nupkg",
+      "bytes": 21421,
+      "sha256": "6762E37573E2BB27B6498707FCBA8E510270C0E568A677980129437CCED29E44",
+      "producer": "Utilities",
+      "commit": "6a206fa524e37eaaa40de3c28f5efabcadf5d27",
+      "tfmAssets": [
+        "net11.0"
+      ],
+      "dependencyGroups": [
+        {
+          "tfm": "net11.0",
+          "dependencies": [
+            {
+              "id": "EagleViewEnt.Utilities.EFCore",
+              "version": "3.0.1.3"
+            },
+            {
+              "id": "Ardalis.SmartEnum",
+              "version": "8.2.0"
+            },
+            {
+              "id": "Microsoft.AspNetCore.Components",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Microsoft.AspNetCore.WebUtilities",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Microsoft.EntityFrameworkCore",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Microsoft.EntityFrameworkCore.SqlServer",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Microsoft.Extensions.DependencyInjection",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Serilog",
+              "version": "4.4.0"
+            },
+            {
+              "id": "System.Security.Cryptography.Pkcs",
+              "version": "11.0.0"
+            },
+            {
+              "id": "System.Security.Cryptography.ProtectedData",
+              "version": "11.0.0"
+            }
+          ]
+        }
+      ],
+      "consumers": [
+        "Blazor",
+        "Hardware",
+        "TaxStationPro",
+        "MedShelf",
+        "GoFishAnglers"
+      ],
+      "artifactType": "release-candidate",
+      "symbolsPath": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Utilities.Serialization.Xml.3.0.1.3.snupkg",
+      "contents": [
+        "_rels/.rels",
+        "[Content_Types].xml",
+        "EagleViewEnt.Utilities.Serialization.Xml.nuspec",
+        "lib/net11.0/EagleViewEnt.Utilities.Serialization.Xml.dll",
+        "lib/net11.0/EagleViewEnt.Utilities.Serialization.Xml.pdb",
+        "lib/net11.0/EagleViewEnt.Utilities.Serialization.Xml.xml",
+        "package/services/metadata/core-properties/nuget.psmdcp",
+        "README.md"
+      ]
+    },
+    {
+      "id": "EagleViewEnt.Utilities.Testing",
+      "version": "3.0.1.3",
+      "path": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Utilities.Testing.3.0.1.3.nupkg",
+      "bytes": 37475,
+      "sha256": "1ACC2B0120157C61CD4E4A703E84C85618D073405B3EBAC6D7484212DF149EA5",
+      "producer": "Utilities",
+      "commit": "6a206fa524e37eaaa40de3c28f5efabcadf5d27",
+      "tfmAssets": [
+        "net11.0"
+      ],
+      "dependencyGroups": [
+        {
+          "tfm": "net11.0",
+          "dependencies": [
+            {
+              "id": "Serilog",
+              "version": "4.4.0"
+            },
+            {
+              "id": "xunit.v3.assert",
+              "version": "4.0.2"
+            },
+            {
+              "id": "xunit.v3.extensibility.core",
+              "version": "4.0.2"
+            }
+          ]
+        }
+      ],
+      "consumers": [
+        "Blazor",
+        "Hardware",
+        "TaxStationPro",
+        "MedShelf",
+        "GoFishAnglers"
+      ],
+      "artifactType": "release-candidate",
+      "symbolsPath": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Utilities.Testing.3.0.1.3.snupkg",
+      "contents": [
+        "_rels/.rels",
+        "[Content_Types].xml",
+        "EagleViewEnt.Utilities.Testing.nuspec",
+        "lib/net11.0/EagleViewEnt.Utilities.Testing.dll",
+        "lib/net11.0/EagleViewEnt.Utilities.Testing.pdb",
+        "lib/net11.0/EagleViewEnt.Utilities.Testing.xml",
+        "package/services/metadata/core-properties/nuget.psmdcp",
+        "README.md"
+      ]
+    },
+    {
+      "id": "EagleViewEnt.Utilities.Websockets",
+      "version": "3.0.1.3",
+      "path": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Utilities.Websockets.3.0.1.3.nupkg",
+      "bytes": 56766,
+      "sha256": "B33004AB77067BAACC253D82D0905F8FE583FF6F04346425B6E07CE9CEDCB860",
+      "producer": "Utilities",
+      "commit": "6a206fa524e37eaaa40de3c28f5efabcadf5d27",
+      "tfmAssets": [
+        "net11.0"
+      ],
+      "dependencyGroups": [
+        {
+          "tfm": "net11.0",
+          "dependencies": [
+            {
+              "id": "EagleViewEnt.Utilities.Core",
+              "version": "3.0.1.3"
+            },
+            {
+              "id": "EagleViewEnt.Utilities.Logging",
+              "version": "3.0.1.3"
+            },
+            {
+              "id": "EagleViewEnt.Utilities.Serialization.Json",
+              "version": "3.0.1.3"
+            },
+            {
+              "id": "Serilog",
+              "version": "4.4.0"
+            },
+            {
+              "id": "Ardalis.SmartEnum",
+              "version": "8.2.0"
+            },
+            {
+              "id": "Microsoft.AspNetCore.Components",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Microsoft.AspNetCore.WebUtilities",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Microsoft.Extensions.DependencyInjection",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Serilog.AspNetCore",
+              "version": "10.0.0"
+            },
+            {
+              "id": "Serilog.Settings.Configuration",
+              "version": "10.0.1"
+            },
+            {
+              "id": "Serilog.Sinks.Console",
+              "version": "6.1.1"
+            },
+            {
+              "id": "Serilog.Sinks.File",
+              "version": "7.0.0"
+            },
+            {
+              "id": "System.Security.Cryptography.ProtectedData",
+              "version": "11.0.0"
+            }
+          ]
+        }
+      ],
+      "consumers": [
+        "Blazor",
+        "Hardware",
+        "TaxStationPro",
+        "MedShelf",
+        "GoFishAnglers"
+      ],
+      "artifactType": "release-candidate",
+      "symbolsPath": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Utilities.Websockets.3.0.1.3.snupkg",
+      "contents": [
+        "_rels/.rels",
+        "[Content_Types].xml",
+        "EagleViewEnt.Utilities.Websockets.nuspec",
+        "lib/net11.0/EagleViewEnt.Utilities.Websockets.dll",
+        "lib/net11.0/EagleViewEnt.Utilities.Websockets.pdb",
+        "lib/net11.0/EagleViewEnt.Utilities.Websockets.xml",
+        "package/services/metadata/core-properties/nuget.psmdcp",
+        "README.md"
+      ]
+    },
+    {
+      "id": "EagleViewEnt.Utilities.Windows",
+      "version": "3.0.1.3",
+      "path": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Utilities.Windows.3.0.1.3.nupkg",
+      "bytes": 58393,
+      "sha256": "97067CD19065B854E65130D731BD79283A66CB40D6BF4F573FF5D2D568E9FA79",
+      "producer": "Utilities",
+      "commit": "6a206fa524e37eaaa40de3c28f5efabcadf5d27",
+      "tfmAssets": [
+        "net11.0-windows7.0"
+      ],
+      "dependencyGroups": [
+        {
+          "tfm": "net11.0-windows7.0",
+          "dependencies": [
+            {
+              "id": "EagleViewEnt.Utilities.Core",
+              "version": "3.0.1.3"
+            },
+            {
+              "id": "EagleViewEnt.Utilities.Logging",
+              "version": "3.0.1.3"
+            },
+            {
+              "id": "AKSoftware.Localization.MultiLanguages",
+              "version": "6.1.0"
+            },
+            {
+              "id": "NAudio",
+              "version": "3.2.0"
+            },
+            {
+              "id": "Serilog",
+              "version": "4.4.0"
+            },
+            {
+              "id": "System.Management",
+              "version": "11.0.0"
+            },
+            {
+              "id": "System.Security.Cryptography.Xml",
+              "version": "11.0.0"
+            },
+            {
+              "id": "System.ServiceProcess.ServiceController",
+              "version": "11.0.0"
+            },
+            {
+              "id": "System.Speech",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Ardalis.SmartEnum",
+              "version": "8.2.0"
+            },
+            {
+              "id": "Microsoft.AspNetCore.Components",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Microsoft.AspNetCore.WebUtilities",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Microsoft.Extensions.DependencyInjection",
+              "version": "11.0.0"
+            },
+            {
+              "id": "Serilog.AspNetCore",
+              "version": "10.0.0"
+            },
+            {
+              "id": "Serilog.Settings.Configuration",
+              "version": "10.0.1"
+            },
+            {
+              "id": "Serilog.Sinks.Console",
+              "version": "6.1.1"
+            },
+            {
+              "id": "Serilog.Sinks.File",
+              "version": "7.0.0"
+            },
+            {
+              "id": "System.Security.Cryptography.Pkcs",
+              "version": "11.0.0"
+            },
+            {
+              "id": "System.Security.Cryptography.ProtectedData",
+              "version": "11.0.0"
+            }
+          ]
+        }
+      ],
+      "consumers": [
+        "Blazor",
+        "Hardware",
+        "TaxStationPro",
+        "MedShelf",
+        "GoFishAnglers"
+      ],
+      "artifactType": "release-candidate",
+      "symbolsPath": "D:\\Development\\LocalPackages\\candidates-net11\\EagleViewEnt.Utilities.Windows.3.0.1.3.snupkg",
+      "contents": [
+        "_rels/.rels",
+        "[Content_Types].xml",
+        "EagleViewEnt.Utilities.Windows.nuspec",
+        "lib/net11.0-windows7.0/EagleViewEnt.Utilities.Windows.dll",
+        "lib/net11.0-windows7.0/EagleViewEnt.Utilities.Windows.pdb",
+        "lib/net11.0-windows7.0/EagleViewEnt.Utilities.Windows.xml",
+        "package/services/metadata/core-properties/nuget.psmdcp",
+        "README.md"
+      ]
+    }
+  ]
+}
