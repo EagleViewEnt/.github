@@ -99,6 +99,24 @@ jobs:
               }
             }
 
+            if ($file.Name -eq '_package.yml') {
+              $steps = @($doc.jobs.package.steps)
+              $names = @($steps | ForEach-Object { $_.name })
+              $checkout = [array]::IndexOf($names, 'Checkout cohort publication guard')
+              $guard = [array]::IndexOf($names, 'Block unvalidated cohort publication')
+              $push = [array]::IndexOf($names, 'Push to GitHub Packages')
+              if ($checkout -lt 0 -or $guard -le $checkout -or $push -le $guard) {
+                Write-Host '    Cohort publication guard must precede package push.'
+                $failed = $true
+              }
+              elseif ($steps[$checkout].if -ne $steps[$guard].if -or
+                      $steps[$guard].run -notmatch 'Assert-Net11PublicationEnabled\.ps1' -or
+                      $steps[$push].if -match 'always\(') {
+                Write-Host '    Cohort publication guard conditions or failure behavior are invalid.'
+                $failed = $true
+              }
+            }
+
             Write-Host "    OK"
           }
 

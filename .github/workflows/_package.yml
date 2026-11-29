@@ -97,7 +97,28 @@ jobs:
           name: package-${{ hashFiles(matrix.project) }}
           path: ./artifacts/*.nupkg
           retention-days: 90
-      
+
+      - name: Checkout cohort publication guard
+        if: >-
+          (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+          (startsWith(github.ref, 'refs/tags/v') || contains(github.ref, '-v')) &&
+          contains(fromJSON('["EagleViewEnt/Utilities","EagleViewEnt/Blazor","EagleViewEnt/Hardware","EagleViewEnt/TaxStationPro","EagleViewEnt/MedShelf","EagleViewEnt/GoFishAnglers"]'), github.repository)
+        uses: actions/checkout@v4
+        with:
+          repository: EagleViewEnt/.github
+          ref: 3531f8ee0f01f507ce58953054d3b370ecedc453
+          path: .net11-publication-guard
+
+      - name: Block unvalidated cohort publication
+        if: >-
+          (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+          (startsWith(github.ref, 'refs/tags/v') || contains(github.ref, '-v')) &&
+          contains(fromJSON('["EagleViewEnt/Utilities","EagleViewEnt/Blazor","EagleViewEnt/Hardware","EagleViewEnt/TaxStationPro","EagleViewEnt/MedShelf","EagleViewEnt/GoFishAnglers"]'), github.repository)
+        shell: pwsh
+        run: |
+          & .\.net11-publication-guard\scripts\Assert-Net11PublicationEnabled.ps1 -Repository $env:GITHUB_REPOSITORY
+          if (-not $?) { exit 1 }
+
       - name: Push to GitHub Packages
         # Version tags are the ONLY release mechanism. dotnet-ci.yml treats refs/tags/v*
         # as a full build and MinVer derives the release version from the tag.
