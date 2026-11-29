@@ -101,6 +101,7 @@ jobs:
       - name: Checkout cohort publication guard
         if: >-
           (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+          startsWith(github.ref, 'refs/tags/') &&
           (startsWith(github.ref, 'refs/tags/v') || contains(github.ref, '-v')) &&
           contains(fromJSON('["EagleViewEnt/Utilities","EagleViewEnt/Blazor","EagleViewEnt/Hardware","EagleViewEnt/TaxStationPro","EagleViewEnt/MedShelf","EagleViewEnt/GoFishAnglers"]'), github.repository)
         uses: actions/checkout@v4
@@ -112,6 +113,7 @@ jobs:
       - name: Block unvalidated cohort publication
         if: >-
           (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+          startsWith(github.ref, 'refs/tags/') &&
           (startsWith(github.ref, 'refs/tags/v') || contains(github.ref, '-v')) &&
           contains(fromJSON('["EagleViewEnt/Utilities","EagleViewEnt/Blazor","EagleViewEnt/Hardware","EagleViewEnt/TaxStationPro","EagleViewEnt/MedShelf","EagleViewEnt/GoFishAnglers"]'), github.repository)
         shell: pwsh
@@ -132,6 +134,7 @@ jobs:
         # which run happens to arrive first.
         if: >-
           (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+          startsWith(github.ref, 'refs/tags/') &&
           (startsWith(github.ref, 'refs/tags/v') || contains(github.ref, '-v'))
         shell: pwsh
         run: |

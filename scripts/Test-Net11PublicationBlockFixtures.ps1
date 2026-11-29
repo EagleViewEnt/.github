@@ -17,6 +17,21 @@ if ($exitCode -ne 0 -or -not (($output -join [Environment]::NewLine).Contains('o
 }
 Write-Output "PASS non-cohort unchanged exit=$exitCode"
 
+$workflow = Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot '..\.github\workflows\_package.yml')
+$steps = [regex]::Matches($workflow, '(?ms)^      - name: (?<name>Checkout cohort publication guard|Block unvalidated cohort publication|Push to GitHub Packages)\s*\r?\n(?<body>.*?)(?=^      - name: |\z)')
+if ($steps.Count -ne 3) { throw 'Expected both publication guards and the publisher step.' }
+$releaseCondition = "(github.event_name == 'push' || github.event_name == 'workflow_dispatch') && startsWith(github.ref, 'refs/tags/') && (startsWith(github.ref, 'refs/tags/v') || contains(github.ref, '-v'))"
+$cohortCondition = " && contains(fromJSON('[`"EagleViewEnt/Utilities`",`"EagleViewEnt/Blazor`",`"EagleViewEnt/Hardware`",`"EagleViewEnt/TaxStationPro`",`"EagleViewEnt/MedShelf`",`"EagleViewEnt/GoFishAnglers`"]'), github.repository)"
+foreach ($step in $steps) {
+	$condition = [regex]::Match($step.Groups['body'].Value, '(?m)^        if: >-\s*\r?\n(?<expression>(?: {10}.+\r?\n)+)')
+	if (-not $condition.Success) { throw "Missing publication condition for $($step.Groups['name'].Value)." }
+	$actual = ($condition.Groups['expression'].Value -replace '\s+', ' ').Trim()
+	$expected = $releaseCondition
+	if ($step.Groups['name'].Value -ne 'Push to GitHub Packages') { $expected += $cohortCondition }
+	if ($actual -cne $expected) { throw "Unexpected publication condition for $($step.Groups['name'].Value): $actual" }
+}
+Write-Output 'PASS guard and publisher conditions require an eligible tag ref'
+
 $root = Join-Path ([IO.Path]::GetTempPath()) ('net11-publication-block-' + [guid]::NewGuid().ToString('N'))
 try {
 	New-Item -ItemType Directory -Path $root | Out-Null
