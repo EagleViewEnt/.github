@@ -22,17 +22,23 @@ jobs:
         with:
           dotnet-version: '11.0.100'
 
-      - name: Verify catalog
-        shell: pwsh
-        run: |
-          pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/Sync-Net11PackageCatalog.ps1 -Mode check
-
-      - name: Verify cohort protection
+      # The standards repository does not contain the six product checkouts.
+      # Exercise the production source gate on disposable fixtures here; run the
+      # full-cohort gate separately where all six product roots are available.
+      - name: Test cohort source gate fixtures
         shell: pwsh
         run: |
           pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/Test-Net11NegativeGates.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-      - name: Verify accepted framework exceptions
+      - name: Test archive inventory fixtures
         shell: pwsh
         run: |
-          pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/Test-Net11Cohort.ps1
+          pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/Test-Net11ArchiveInventoryFixtures.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Test temporary cohort publication block
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/Test-Net11PublicationBlockFixtures.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

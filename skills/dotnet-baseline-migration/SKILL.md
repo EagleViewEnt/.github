@@ -8,11 +8,13 @@ Maintain the EagleViewEnt .NET 11 package and framework baseline for the allowli
 
 - In scope: EagleViewEnt/Utilities, EagleViewEnt/Hardware, EagleViewEnt/Blazor, EagleViewEnt/TaxStationPro, EagleViewEnt/MedShelf, EagleViewEnt/GoFishAnglers.
 - Supporting: EagleViewEnt/.github, EagleViewEnt/Shared, EagleViewEnt/repository-template-dotnet.
-- Excluded: EagleViewEnt/WiseCrow, EagleViewEnt/MyGovBill, EagleViewEnt/CSharp.
+- Excluded: EagleViewEnt/WiseCrow, EagleViewEnt/MyGovBill, EagleViewEnt/CSharp and EagleViewEnt/Documents.
 
 ## Workflow
 
-1) Run the positive cohort gate:
+Run source and catalog checks in full-cohort scope with `-Workspace <workspace>` containing all six `<repository>-net11` directories, or in repository scope with `-Repository EagleViewEnt/Utilities -RepositoryRoot <root>`. Missing inputs fail. The fixture suite exercises the gate logic; it does not verify a live cohort.
+
+1) Run the positive cohort source gate:
 
 ```powershell
 pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/Test-Net11Cohort.ps1
@@ -30,11 +32,13 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/Test-Net11NegativeGates.ps
 pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/Sync-Net11PackageCatalog.ps1 -Mode dry-run
 ```
 
-4) Verify catalog consistency:
+4) Verify catalog declarations:
 
 ```powershell
-pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/Sync-Net11PackageCatalog.ps1 -Mode check
+pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/Test-Net11Catalog.ps1 -Workspace <workspace>
 ```
+
+This evaluates the central package file independently; project-specific evaluation and the resolved dependency graph require separate checks.
 
 5) Apply an approved catalog revision only in an isolated worktree:
 
@@ -48,13 +52,11 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/Sync-Net11PackageCatalog.p
 
 ## Drift Rules
 
-- Fail on net10.0 project literals in allowlisted repositories.
-- Fail on `<VersionOverride>` in allowlisted CPM files.
-- Fail when an allowlisted package is pinned outside the authoritative catalog.
-- Fail on exclusions containing migration global.json or project changes.
-- Preserve repository-specific package entries and target-specific conditions.
-- Preserve exact approved Roslyn netstandard2.0 exceptions.
-- Do not create a net48 permanent exception.
+- Source scans reject unsupported target-framework declarations and `VersionOverride` metadata, except the exact approved Roslyn `netstandard2.0` project.
+- Catalog scans reject mismatched or duplicate evaluated central package entries and missing required inputs.
+- Excluded repositories cannot be selected as migration targets; the gate does not inspect or alter them.
+- These scans do not prove evaluated project frameworks, resolved dependency graphs or package contents; validate those separately.
+- Preserve repository-specific package entries and target-specific conditions. Do not create a net48 permanent exception.
 
 ## Vulnerability Remediation
 

@@ -7,6 +7,11 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
+if ($Mode -eq 'check') {
+	& (Join-Path $PSScriptRoot 'Test-Net11Catalog.ps1') -Workspace $Workspace
+	return
+}
+
 $catalogPath = Join-Path $PSScriptRoot '..\configuration\package-catalog-net11.json'
 $catalog = Get-Content -LiteralPath $catalogPath -Raw | ConvertFrom-Json
 $roots = @('Utilities-net11','Hardware-net11','Blazor-net11','TaxStationPro-net11','MedShelf-net11','GoFishAnglers-net11')
@@ -14,9 +19,14 @@ $changes = @()
 $violations = @()
 
 foreach ($rootName in $roots) {
+	$propsPath = Join-Path (Join-Path $Workspace $rootName) 'Directory.Packages.props'
+	if (-not (Test-Path -LiteralPath $propsPath -PathType Leaf)) { throw "Required central package file is missing: $propsPath" }
+}
+
+foreach ($rootName in $roots) {
 	$root = Join-Path $Workspace $rootName
 	$propsPath = Join-Path $root 'Directory.Packages.props'
-	if (-not (Test-Path $propsPath)) { continue }
+	$changedThisFile = $false
 
 	[xml]$props = Get-Content -LiteralPath $propsPath -Raw
 	$nsManager = [Xml.XmlNamespaceManager]::new($props.NameTable)
@@ -30,6 +40,7 @@ foreach ($rootName in $roots) {
 		$different = @($existing | Where-Object { [string]$_.Version -ne $target -and [string]$_.Version -notmatch '^\$\(' })
 		if ($different.Count -gt 0) {
 			$changes += "$rootName $($package.Name): $([string]$different[0].Version) -> $target"
+			$changedThisFile = $true
 			if ($Mode -eq 'apply') {
 				foreach ($node in $different) {
 					$node.SetAttribute('Version', $target)
@@ -48,7 +59,7 @@ foreach ($rootName in $roots) {
 		}
 	}
 
-	if ($Mode -eq 'apply' -and $different.Count -gt 0) {
+	if ($Mode -eq 'apply' -and $changedThisFile) {
 		$props.Save($propsPath)
 	}
 }
