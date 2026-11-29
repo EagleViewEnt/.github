@@ -4,6 +4,7 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 $root = Join-Path ([IO.Path]::GetTempPath()) ('net11-archive-fixtures-' + [guid]::NewGuid().ToString('N'))
 $validator = Join-Path $PSScriptRoot 'Test-Net11ArchiveInventory.ps1'
+$manifestValidator = Join-Path $PSScriptRoot 'Test-Net11ManifestArtifacts.ps1'
 $catalog = Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot '..\configuration\package-catalog-net11.json') | ConvertFrom-Json -AsHashtable
 
 function Invoke-Case {
@@ -25,6 +26,43 @@ function Invoke-Case {
 		}
 	}
 	Write-Output "PASS $Name exit=$exitCode diagnostic=$Diagnostic"
+	if ($Name -eq 'valid complete inventory') { Test-ManifestFixtures $manifest }
+}
+
+function Test-ManifestFixtures {
+	param([string]$Manifest)
+	$hash = (Get-FileHash -LiteralPath $Manifest -Algorithm SHA256).Hash
+	function Invoke-ManifestCase {
+		param([string]$Name, [bool]$ExpectSuccess, [string]$Diagnostic, [string]$ExpectedHash = $hash, [string]$ExpectedCommit = $commit, [string]$ManifestFile = $Manifest)
+		$output = @(& pwsh -NoProfile -File $manifestValidator -ManifestPath $ManifestFile -ManifestSha256 $ExpectedHash -PackageDirectory $packages -Producer Utilities -SourceCommit $ExpectedCommit -Version '3.0.1.4' 2>&1 | ForEach-Object { $_.ToString() })
+		$exitCode = $LASTEXITCODE
+		if (($exitCode -eq 0) -ne $ExpectSuccess -or -not (($output -join [Environment]::NewLine).Contains($Diagnostic))) {
+			throw "Manifest fixture '$Name' failed: exit=$exitCode; output=$($output -join [Environment]::NewLine)"
+		}
+		Write-Output "PASS manifest $Name exit=$exitCode diagnostic=$Diagnostic"
+	}
+	Invoke-ManifestCase 'matching exact bytes' $true 'Manifest and exact archive bytes match'
+	Invoke-ManifestCase 'wrong manifest digest' $false 'Manifest hash mismatch' ('0' * 64)
+	Invoke-ManifestCase 'wrong commit' $false 'Manifest scope or source commit mismatch' $hash ('0' * 40)
+	$first = Join-Path $packages "$($ids[0]).3.0.1.4.nupkg"
+	$original = [IO.File]::ReadAllBytes($first)
+	$tampered = [byte[]]$original.Clone()
+	$tampered[0] = $tampered[0] -bxor 1
+	try {
+		[IO.File]::WriteAllBytes($first, $tampered)
+		Invoke-ManifestCase 'same-size changed archive' $false 'Archive hash mismatch'
+	} finally { [IO.File]::WriteAllBytes($first, $original) }
+	$extra = Join-Path $packages 'unexpected.nupkg'
+	try {
+		Copy-Item -LiteralPath $first -Destination $extra
+		Invoke-ManifestCase 'extra archive' $false 'Archive file inventory mismatch'
+	} finally { if (Test-Path -LiteralPath $extra) { Remove-Item -LiteralPath $extra } }
+	$badManifest = Join-Path $root 'duplicate-manifest.json'
+	$document = Get-Content -Raw -LiteralPath $Manifest | ConvertFrom-Json -AsHashtable
+	$document.packages[1] = $document.packages[0]
+	[IO.File]::WriteAllText($badManifest, ($document | ConvertTo-Json -Depth 20))
+	$badHash = (Get-FileHash -LiteralPath $badManifest -Algorithm SHA256).Hash
+	Invoke-ManifestCase 'duplicate identity' $false 'Unexpected or duplicate manifest package identity' $badHash $commit $badManifest
 }
 
 function Save-Policy {
