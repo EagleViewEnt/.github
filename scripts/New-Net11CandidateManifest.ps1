@@ -35,6 +35,24 @@ $packages = foreach ($file in Get-ChildItem -LiteralPath $Feed -Filter '*.nupkg'
 	}
 
 	$contents = @($zip.Entries.FullName | Sort-Object)
+	$assemblyIds = @()
+	$tempRoot = Join-Path ([IO.Path]::GetTempPath()) ("eve-candidate-" + [guid]::NewGuid().ToString("N"))
+	New-Item -ItemType Directory -Force $tempRoot | Out-Null
+	foreach ($dllEntry in @($zip.Entries | Where-Object { $_.FullName -like 'lib/*.dll' })) {
+		$dllPath = Join-Path $tempRoot ($dllEntry.FullName -replace '[^A-Za-z0-9_.\\/-]','_')
+		$dllDir = Split-Path -Parent $dllPath
+		New-Item -ItemType Directory -Force $dllDir | Out-Null
+		$src = $dllEntry.Open()
+		$dst = [IO.File]::Create($dllPath)
+		$src.CopyTo($dst)
+		$dst.Dispose()
+		$src.Dispose()
+		try {
+			$assemblyName = [Reflection.AssemblyName]::GetAssemblyName($dllPath)
+			$assemblyIds += @{ path = $dllEntry.FullName; name = $assemblyName.Name; version = $assemblyName.Version.ToString() }
+		} catch {}
+	}
+	Remove-Item -LiteralPath $tempRoot -Recurse -Force
 	$zip.Dispose()
 
 	$consumers = switch -Regex ($id) {
@@ -52,6 +70,7 @@ $packages = foreach ($file in Get-ChildItem -LiteralPath $Feed -Filter '*.nupkg'
 		producer = $repo
 		commit = $commits[$repo]
 		tfmAssets = $tfms
+		assemblyIdentities = $assemblyIds
 		dependencyGroups = $deps
 		consumers = $consumers
 		artifactType = 'release-candidate'

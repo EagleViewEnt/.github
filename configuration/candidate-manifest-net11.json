@@ -14,99 +14,106 @@
       "tfmAssets": [
         "net11.0"
       ],
+      "assemblyIdentities": [
+        {
+          "version": "6.0.6.1",
+          "name": "EagleViewEnt.Blazor.Authentication",
+          "path": "lib/net11.0/EagleViewEnt.Blazor.Authentication.dll"
+        }
+      ],
       "dependencyGroups": [
         {
-          "tfm": "net11.0",
           "dependencies": [
             {
-              "id": "EagleViewEnt.Blazor.RazorComponents",
-              "version": "6.0.6.3"
+              "version": "6.0.6.3",
+              "id": "EagleViewEnt.Blazor.RazorComponents"
             },
             {
-              "id": "EagleViewEnt.Blazor.UI",
-              "version": "6.0.6.3"
+              "version": "6.0.6.3",
+              "id": "EagleViewEnt.Blazor.UI"
             },
             {
-              "id": "FluentValidation",
-              "version": "12.2.0"
+              "version": "12.2.0",
+              "id": "FluentValidation"
             },
             {
-              "id": "FluentValidation.DependencyInjectionExtensions",
-              "version": "12.2.0"
+              "version": "12.2.0",
+              "id": "FluentValidation.DependencyInjectionExtensions"
             },
             {
-              "id": "Microsoft.AspNetCore.Authentication.Google",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.AspNetCore.Authentication.Google"
             },
             {
-              "id": "Microsoft.AspNetCore.Authentication.MicrosoftAccount",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.AspNetCore.Authentication.MicrosoftAccount"
             },
             {
-              "id": "Microsoft.AspNetCore.Components.Web",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.AspNetCore.Components.Web"
             },
             {
-              "id": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.AspNetCore.Identity.EntityFrameworkCore"
             },
             {
-              "id": "Microsoft.EntityFrameworkCore.SqlServer",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.EntityFrameworkCore.SqlServer"
             },
             {
-              "id": "Serilog",
-              "version": "4.4.0"
+              "version": "4.4.0",
+              "id": "Serilog"
             },
             {
-              "id": "Ardalis.SmartEnum",
-              "version": "8.2.0"
+              "version": "8.2.0",
+              "id": "Ardalis.SmartEnum"
             },
             {
-              "id": "EagleViewEnt.Utilities.Core",
-              "version": "3.0.1.3"
+              "version": "3.0.1.3",
+              "id": "EagleViewEnt.Utilities.Core"
             },
             {
-              "id": "EagleViewEnt.Utilities.Logging",
-              "version": "3.0.1.3"
+              "version": "3.0.1.3",
+              "id": "EagleViewEnt.Utilities.Logging"
             },
             {
-              "id": "Microsoft.AspNetCore.Components",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.AspNetCore.Components"
             },
             {
-              "id": "Microsoft.AspNetCore.WebUtilities",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.AspNetCore.WebUtilities"
             },
             {
-              "id": "Microsoft.EntityFrameworkCore",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.EntityFrameworkCore"
             },
             {
-              "id": "Microsoft.Extensions.DependencyInjection",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.Extensions.DependencyInjection"
             },
             {
-              "id": "Microsoft.JSInterop",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.JSInterop"
             },
             {
-              "id": "Serilog.Sinks.Console",
-              "version": "6.1.1"
+              "version": "6.1.1",
+              "id": "Serilog.Sinks.Console"
             },
             {
-              "id": "Serilog.Sinks.File",
-              "version": "7.0.0"
+              "version": "7.0.0",
+              "id": "Serilog.Sinks.File"
             },
             {
-              "id": "System.Security.Cryptography.Pkcs",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "System.Security.Cryptography.Pkcs"
             },
             {
-              "id": "System.Security.Cryptography.ProtectedData",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "System.Security.Cryptography.ProtectedData"
             }
-          ]
+          ],
+          "tfm": "net11.0"
         }
       ],
       "consumers": [
@@ -168,19 +175,26 @@
       "tfmAssets": [
         "net11.0"
       ],
+      "assemblyIdentities": [
+        {
+          "version": "6.0.6.1",
+          "name": "EagleViewEnt.Blazor.JSInterop",
+          "path": "lib/net11.0/EagleViewEnt.Blazor.JSInterop.dll"
+        }
+      ],
       "dependencyGroups": [
         {
-          "tfm": "net11.0",
           "dependencies": [
             {
-              "id": "Microsoft.AspNetCore.Components",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.AspNetCore.Components"
             },
             {
-              "id": "Microsoft.JSInterop",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.JSInterop"
             }
-          ]
+          ],
+          "tfm": "net11.0"
         }
       ],
       "consumers": [
@@ -213,63 +227,70 @@
       "tfmAssets": [
         "net11.0"
       ],
+      "assemblyIdentities": [
+        {
+          "version": "6.0.6.1",
+          "name": "EagleViewEnt.Blazor.RazorComponents",
+          "path": "lib/net11.0/EagleViewEnt.Blazor.RazorComponents.dll"
+        }
+      ],
       "dependencyGroups": [
         {
-          "tfm": "net11.0",
           "dependencies": [
             {
-              "id": "EagleViewEnt.Blazor.UI",
-              "version": "6.0.6.3"
+              "version": "6.0.6.3",
+              "id": "EagleViewEnt.Blazor.UI"
             },
             {
-              "id": "EagleViewEnt.Utilities.Core",
-              "version": "3.0.1.3"
+              "version": "3.0.1.3",
+              "id": "EagleViewEnt.Utilities.Core"
             },
             {
-              "id": "EagleViewEnt.Utilities.Logging",
-              "version": "3.0.1.3"
+              "version": "3.0.1.3",
+              "id": "EagleViewEnt.Utilities.Logging"
             },
             {
-              "id": "Microsoft.AspNetCore.Components.Web",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.AspNetCore.Components.Web"
             },
             {
-              "id": "Ardalis.SmartEnum",
-              "version": "8.2.0"
+              "version": "8.2.0",
+              "id": "Ardalis.SmartEnum"
             },
             {
-              "id": "Microsoft.AspNetCore.Components",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.AspNetCore.Components"
             },
             {
-              "id": "Microsoft.AspNetCore.WebUtilities",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.AspNetCore.WebUtilities"
             },
             {
-              "id": "Microsoft.Extensions.DependencyInjection",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.Extensions.DependencyInjection"
             },
             {
-              "id": "Microsoft.JSInterop",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.JSInterop"
             },
             {
-              "id": "Serilog",
-              "version": "4.4.0"
+              "version": "4.4.0",
+              "id": "Serilog"
             },
             {
-              "id": "Serilog.Sinks.Console",
-              "version": "6.1.1"
+              "version": "6.1.1",
+              "id": "Serilog.Sinks.Console"
             },
             {
-              "id": "Serilog.Sinks.File",
-              "version": "7.0.0"
+              "version": "7.0.0",
+              "id": "Serilog.Sinks.File"
             },
             {
-              "id": "System.Security.Cryptography.ProtectedData",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "System.Security.Cryptography.ProtectedData"
             }
-          ]
+          ],
+          "tfm": "net11.0"
         }
       ],
       "consumers": [
@@ -321,27 +342,34 @@
       "tfmAssets": [
         "net11.0"
       ],
+      "assemblyIdentities": [
+        {
+          "version": "6.0.6.1",
+          "name": "EagleViewEnt.Blazor.UI",
+          "path": "lib/net11.0/EagleViewEnt.Blazor.UI.dll"
+        }
+      ],
       "dependencyGroups": [
         {
-          "tfm": "net11.0",
           "dependencies": [
             {
-              "id": "Microsoft.AspNetCore.Components.Web",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.AspNetCore.Components.Web"
             },
             {
-              "id": "Microsoft.AspNetCore.Components",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.AspNetCore.Components"
             },
             {
-              "id": "Microsoft.Extensions.DependencyInjection",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.Extensions.DependencyInjection"
             },
             {
-              "id": "Microsoft.JSInterop",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.JSInterop"
             }
-          ]
+          ],
+          "tfm": "net11.0"
         }
       ],
       "consumers": [
@@ -393,31 +421,38 @@
       "tfmAssets": [
         "net11.0"
       ],
+      "assemblyIdentities": [
+        {
+          "version": "3.0.0.0",
+          "name": "EagleViewEnt.Utilities.Core",
+          "path": "lib/net11.0/EagleViewEnt.Utilities.Core.dll"
+        }
+      ],
       "dependencyGroups": [
         {
-          "tfm": "net11.0",
           "dependencies": [
             {
-              "id": "Ardalis.SmartEnum",
-              "version": "8.2.0"
+              "version": "8.2.0",
+              "id": "Ardalis.SmartEnum"
             },
             {
-              "id": "Microsoft.AspNetCore.Components",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.AspNetCore.Components"
             },
             {
-              "id": "Microsoft.AspNetCore.WebUtilities",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.AspNetCore.WebUtilities"
             },
             {
-              "id": "Serilog",
-              "version": "4.4.0"
+              "version": "4.4.0",
+              "id": "Serilog"
             },
             {
-              "id": "System.Security.Cryptography.ProtectedData",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "System.Security.Cryptography.ProtectedData"
             }
-          ]
+          ],
+          "tfm": "net11.0"
         }
       ],
       "consumers": [
@@ -451,59 +486,66 @@
       "tfmAssets": [
         "net11.0"
       ],
+      "assemblyIdentities": [
+        {
+          "version": "3.0.0.0",
+          "name": "EagleViewEnt.Utilities.EFCore",
+          "path": "lib/net11.0/EagleViewEnt.Utilities.EFCore.dll"
+        }
+      ],
       "dependencyGroups": [
         {
-          "tfm": "net11.0",
           "dependencies": [
             {
-              "id": "EagleViewEnt.Utilities.Core",
-              "version": "3.0.1.3"
+              "version": "3.0.1.3",
+              "id": "EagleViewEnt.Utilities.Core"
             },
             {
-              "id": "EagleViewEnt.Utilities.Financial",
-              "version": "3.0.1.3"
+              "version": "3.0.1.3",
+              "id": "EagleViewEnt.Utilities.Financial"
             },
             {
-              "id": "EagleViewEnt.Utilities.Serialization.Json",
-              "version": "3.0.1.3"
+              "version": "3.0.1.3",
+              "id": "EagleViewEnt.Utilities.Serialization.Json"
             },
             {
-              "id": "Microsoft.AspNetCore.Components",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.AspNetCore.Components"
             },
             {
-              "id": "Microsoft.EntityFrameworkCore",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.EntityFrameworkCore"
             },
             {
-              "id": "Microsoft.EntityFrameworkCore.SqlServer",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.EntityFrameworkCore.SqlServer"
             },
             {
-              "id": "Serilog",
-              "version": "4.4.0"
+              "version": "4.4.0",
+              "id": "Serilog"
             },
             {
-              "id": "Ardalis.SmartEnum",
-              "version": "8.2.0"
+              "version": "8.2.0",
+              "id": "Ardalis.SmartEnum"
             },
             {
-              "id": "Microsoft.AspNetCore.WebUtilities",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.AspNetCore.WebUtilities"
             },
             {
-              "id": "Microsoft.Extensions.DependencyInjection",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.Extensions.DependencyInjection"
             },
             {
-              "id": "System.Security.Cryptography.Pkcs",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "System.Security.Cryptography.Pkcs"
             },
             {
-              "id": "System.Security.Cryptography.ProtectedData",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "System.Security.Cryptography.ProtectedData"
             }
-          ]
+          ],
+          "tfm": "net11.0"
         }
       ],
       "consumers": [
@@ -537,15 +579,22 @@
       "tfmAssets": [
         "net11.0"
       ],
+      "assemblyIdentities": [
+        {
+          "version": "3.0.0.0",
+          "name": "EagleViewEnt.Utilities.Encryption",
+          "path": "lib/net11.0/EagleViewEnt.Utilities.Encryption.dll"
+        }
+      ],
       "dependencyGroups": [
         {
-          "tfm": "net11.0",
           "dependencies": [
             {
-              "id": "System.Security.Cryptography.ProtectedData",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "System.Security.Cryptography.ProtectedData"
             }
-          ]
+          ],
+          "tfm": "net11.0"
         }
       ],
       "consumers": [
@@ -579,39 +628,46 @@
       "tfmAssets": [
         "net11.0"
       ],
+      "assemblyIdentities": [
+        {
+          "version": "3.0.0.0",
+          "name": "EagleViewEnt.Utilities.External",
+          "path": "lib/net11.0/EagleViewEnt.Utilities.External.dll"
+        }
+      ],
       "dependencyGroups": [
         {
-          "tfm": "net11.0",
           "dependencies": [
             {
-              "id": "EagleViewEnt.Utilities.Core",
-              "version": "3.0.1.3"
+              "version": "3.0.1.3",
+              "id": "EagleViewEnt.Utilities.Core"
             },
             {
-              "id": "EagleViewEnt.Utilities.Serialization.Json",
-              "version": "3.0.1.3"
+              "version": "3.0.1.3",
+              "id": "EagleViewEnt.Utilities.Serialization.Json"
             },
             {
-              "id": "Ardalis.SmartEnum",
-              "version": "8.2.0"
+              "version": "8.2.0",
+              "id": "Ardalis.SmartEnum"
             },
             {
-              "id": "Microsoft.AspNetCore.Components",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.AspNetCore.Components"
             },
             {
-              "id": "Microsoft.AspNetCore.WebUtilities",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.AspNetCore.WebUtilities"
             },
             {
-              "id": "Serilog",
-              "version": "4.4.0"
+              "version": "4.4.0",
+              "id": "Serilog"
             },
             {
-              "id": "System.Security.Cryptography.ProtectedData",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "System.Security.Cryptography.ProtectedData"
             }
-          ]
+          ],
+          "tfm": "net11.0"
         }
       ],
       "consumers": [
@@ -645,47 +701,54 @@
       "tfmAssets": [
         "net11.0"
       ],
+      "assemblyIdentities": [
+        {
+          "version": "3.0.0.0",
+          "name": "EagleViewEnt.Utilities.Financial",
+          "path": "lib/net11.0/EagleViewEnt.Utilities.Financial.dll"
+        }
+      ],
       "dependencyGroups": [
         {
-          "tfm": "net11.0",
           "dependencies": [
             {
-              "id": "EagleViewEnt.Utilities.Core",
-              "version": "3.0.1.3"
+              "version": "3.0.1.3",
+              "id": "EagleViewEnt.Utilities.Core"
             },
             {
-              "id": "EagleViewEnt.Utilities.Encryption",
-              "version": "3.0.1.3"
+              "version": "3.0.1.3",
+              "id": "EagleViewEnt.Utilities.Encryption"
             },
             {
-              "id": "Ardalis.SmartEnum",
-              "version": "8.2.0"
+              "version": "8.2.0",
+              "id": "Ardalis.SmartEnum"
             },
             {
-              "id": "Microsoft.EntityFrameworkCore",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.EntityFrameworkCore"
             },
             {
-              "id": "Microsoft.AspNetCore.Components",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.AspNetCore.Components"
             },
             {
-              "id": "Microsoft.AspNetCore.WebUtilities",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.AspNetCore.WebUtilities"
             },
             {
-              "id": "Microsoft.Extensions.DependencyInjection",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.Extensions.DependencyInjection"
             },
             {
-              "id": "Serilog",
-              "version": "4.4.0"
+              "version": "4.4.0",
+              "id": "Serilog"
             },
             {
-              "id": "System.Security.Cryptography.ProtectedData",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "System.Security.Cryptography.ProtectedData"
             }
-          ]
+          ],
+          "tfm": "net11.0"
         }
       ],
       "consumers": [
@@ -719,10 +782,17 @@
       "tfmAssets": [
         "net11.0"
       ],
+      "assemblyIdentities": [
+        {
+          "version": "3.0.0.0",
+          "name": "EagleViewEnt.Utilities.IO.Core",
+          "path": "lib/net11.0/EagleViewEnt.Utilities.IO.Core.dll"
+        }
+      ],
       "dependencyGroups": [
         {
-          "tfm": "net11.0",
-          "dependencies": []
+          "dependencies": [],
+          "tfm": "net11.0"
         }
       ],
       "consumers": [
@@ -756,31 +826,38 @@
       "tfmAssets": [
         "net11.0"
       ],
+      "assemblyIdentities": [
+        {
+          "version": "3.0.0.0",
+          "name": "EagleViewEnt.Utilities.IO.Infrastructure",
+          "path": "lib/net11.0/EagleViewEnt.Utilities.IO.Infrastructure.dll"
+        }
+      ],
       "dependencyGroups": [
         {
-          "tfm": "net11.0",
           "dependencies": [
             {
-              "id": "EagleViewEnt.Utilities.IO.Core",
-              "version": "3.0.1.3"
+              "version": "3.0.1.3",
+              "id": "EagleViewEnt.Utilities.IO.Core"
             },
             {
-              "id": "FluentFTP",
-              "version": "55.1.0"
+              "version": "55.1.0",
+              "id": "FluentFTP"
             },
             {
-              "id": "OneOf",
-              "version": "3.0.271"
+              "version": "3.0.271",
+              "id": "OneOf"
             },
             {
-              "id": "SSH.NET",
-              "version": "2026.0.0"
+              "version": "2026.0.0",
+              "id": "SSH.NET"
             },
             {
-              "id": "Serilog",
-              "version": "4.4.0"
+              "version": "4.4.0",
+              "id": "Serilog"
             }
-          ]
+          ],
+          "tfm": "net11.0"
         }
       ],
       "consumers": [
@@ -814,19 +891,26 @@
       "tfmAssets": [
         "net11.0"
       ],
+      "assemblyIdentities": [
+        {
+          "version": "3.0.0.0",
+          "name": "EagleViewEnt.Utilities.Localization",
+          "path": "lib/net11.0/EagleViewEnt.Utilities.Localization.dll"
+        }
+      ],
       "dependencyGroups": [
         {
-          "tfm": "net11.0",
           "dependencies": [
             {
-              "id": "AKSoftware.Localization.MultiLanguages",
-              "version": "6.1.0"
+              "version": "6.1.0",
+              "id": "AKSoftware.Localization.MultiLanguages"
             },
             {
-              "id": "Microsoft.AspNetCore.Components",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.AspNetCore.Components"
             }
-          ]
+          ],
+          "tfm": "net11.0"
         }
       ],
       "consumers": [
@@ -860,31 +944,38 @@
       "tfmAssets": [
         "net11.0"
       ],
+      "assemblyIdentities": [
+        {
+          "version": "3.0.0.0",
+          "name": "EagleViewEnt.Utilities.Logging",
+          "path": "lib/net11.0/EagleViewEnt.Utilities.Logging.dll"
+        }
+      ],
       "dependencyGroups": [
         {
-          "tfm": "net11.0",
           "dependencies": [
             {
-              "id": "Serilog",
-              "version": "4.4.0"
+              "version": "4.4.0",
+              "id": "Serilog"
             },
             {
-              "id": "Serilog.AspNetCore",
-              "version": "10.0.0"
+              "version": "10.0.0",
+              "id": "Serilog.AspNetCore"
             },
             {
-              "id": "Serilog.Settings.Configuration",
-              "version": "10.0.1"
+              "version": "10.0.1",
+              "id": "Serilog.Settings.Configuration"
             },
             {
-              "id": "Serilog.Sinks.Console",
-              "version": "6.1.1"
+              "version": "6.1.1",
+              "id": "Serilog.Sinks.Console"
             },
             {
-              "id": "Serilog.Sinks.File",
-              "version": "7.0.0"
+              "version": "7.0.0",
+              "id": "Serilog.Sinks.File"
             }
-          ]
+          ],
+          "tfm": "net11.0"
         }
       ],
       "consumers": [
@@ -918,39 +1009,46 @@
       "tfmAssets": [
         "net11.0"
       ],
+      "assemblyIdentities": [
+        {
+          "version": "3.0.0.0",
+          "name": "EagleViewEnt.Utilities.Mapping",
+          "path": "lib/net11.0/EagleViewEnt.Utilities.Mapping.dll"
+        }
+      ],
       "dependencyGroups": [
         {
-          "tfm": "net11.0",
           "dependencies": [
             {
-              "id": "EagleViewEnt.Utilities.Core",
-              "version": "3.0.1.3"
+              "version": "3.0.1.3",
+              "id": "EagleViewEnt.Utilities.Core"
             },
             {
-              "id": "EagleViewEnt.Utilities.Serialization.Json",
-              "version": "3.0.1.3"
+              "version": "3.0.1.3",
+              "id": "EagleViewEnt.Utilities.Serialization.Json"
             },
             {
-              "id": "Serilog",
-              "version": "4.4.0"
+              "version": "4.4.0",
+              "id": "Serilog"
             },
             {
-              "id": "Ardalis.SmartEnum",
-              "version": "8.2.0"
+              "version": "8.2.0",
+              "id": "Ardalis.SmartEnum"
             },
             {
-              "id": "Microsoft.AspNetCore.Components",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.AspNetCore.Components"
             },
             {
-              "id": "Microsoft.AspNetCore.WebUtilities",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.AspNetCore.WebUtilities"
             },
             {
-              "id": "System.Security.Cryptography.ProtectedData",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "System.Security.Cryptography.ProtectedData"
             }
-          ]
+          ],
+          "tfm": "net11.0"
         }
       ],
       "consumers": [
@@ -984,39 +1082,46 @@
       "tfmAssets": [
         "net11.0"
       ],
+      "assemblyIdentities": [
+        {
+          "version": "3.0.0.0",
+          "name": "EagleViewEnt.Utilities.Media",
+          "path": "lib/net11.0/EagleViewEnt.Utilities.Media.dll"
+        }
+      ],
       "dependencyGroups": [
         {
-          "tfm": "net11.0",
           "dependencies": [
             {
-              "id": "EagleViewEnt.Utilities.Core",
-              "version": "3.0.1.3"
+              "version": "3.0.1.3",
+              "id": "EagleViewEnt.Utilities.Core"
             },
             {
-              "id": "Magick.NET-Q16-AnyCPU",
-              "version": "15.0.0"
+              "version": "15.0.0",
+              "id": "Magick.NET-Q16-AnyCPU"
             },
             {
-              "id": "Serilog",
-              "version": "4.4.0"
+              "version": "4.4.0",
+              "id": "Serilog"
             },
             {
-              "id": "Ardalis.SmartEnum",
-              "version": "8.2.0"
+              "version": "8.2.0",
+              "id": "Ardalis.SmartEnum"
             },
             {
-              "id": "Microsoft.AspNetCore.Components",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.AspNetCore.Components"
             },
             {
-              "id": "Microsoft.AspNetCore.WebUtilities",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.AspNetCore.WebUtilities"
             },
             {
-              "id": "System.Security.Cryptography.ProtectedData",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "System.Security.Cryptography.ProtectedData"
             }
-          ]
+          ],
+          "tfm": "net11.0"
         }
       ],
       "consumers": [
@@ -1050,10 +1155,17 @@
       "tfmAssets": [
         "net11.0"
       ],
+      "assemblyIdentities": [
+        {
+          "version": "3.0.0.0",
+          "name": "EagleViewEnt.Utilities.Security",
+          "path": "lib/net11.0/EagleViewEnt.Utilities.Security.dll"
+        }
+      ],
       "dependencyGroups": [
         {
-          "tfm": "net11.0",
-          "dependencies": []
+          "dependencies": [],
+          "tfm": "net11.0"
         }
       ],
       "consumers": [
@@ -1086,35 +1198,42 @@
       "tfmAssets": [
         "net11.0"
       ],
+      "assemblyIdentities": [
+        {
+          "version": "3.0.0.0",
+          "name": "EagleViewEnt.Utilities.Serialization.Json",
+          "path": "lib/net11.0/EagleViewEnt.Utilities.Serialization.Json.dll"
+        }
+      ],
       "dependencyGroups": [
         {
-          "tfm": "net11.0",
           "dependencies": [
             {
-              "id": "EagleViewEnt.Utilities.Core",
-              "version": "3.0.1.3"
+              "version": "3.0.1.3",
+              "id": "EagleViewEnt.Utilities.Core"
             },
             {
-              "id": "Ardalis.SmartEnum",
-              "version": "8.2.0"
+              "version": "8.2.0",
+              "id": "Ardalis.SmartEnum"
             },
             {
-              "id": "Microsoft.AspNetCore.Components",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.AspNetCore.Components"
             },
             {
-              "id": "Microsoft.AspNetCore.WebUtilities",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.AspNetCore.WebUtilities"
             },
             {
-              "id": "Serilog",
-              "version": "4.4.0"
+              "version": "4.4.0",
+              "id": "Serilog"
             },
             {
-              "id": "System.Security.Cryptography.ProtectedData",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "System.Security.Cryptography.ProtectedData"
             }
-          ]
+          ],
+          "tfm": "net11.0"
         }
       ],
       "consumers": [
@@ -1148,51 +1267,58 @@
       "tfmAssets": [
         "net11.0"
       ],
+      "assemblyIdentities": [
+        {
+          "version": "3.0.0.0",
+          "name": "EagleViewEnt.Utilities.Serialization.Xml",
+          "path": "lib/net11.0/EagleViewEnt.Utilities.Serialization.Xml.dll"
+        }
+      ],
       "dependencyGroups": [
         {
-          "tfm": "net11.0",
           "dependencies": [
             {
-              "id": "EagleViewEnt.Utilities.EFCore",
-              "version": "3.0.1.3"
+              "version": "3.0.1.3",
+              "id": "EagleViewEnt.Utilities.EFCore"
             },
             {
-              "id": "Ardalis.SmartEnum",
-              "version": "8.2.0"
+              "version": "8.2.0",
+              "id": "Ardalis.SmartEnum"
             },
             {
-              "id": "Microsoft.AspNetCore.Components",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.AspNetCore.Components"
             },
             {
-              "id": "Microsoft.AspNetCore.WebUtilities",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.AspNetCore.WebUtilities"
             },
             {
-              "id": "Microsoft.EntityFrameworkCore",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.EntityFrameworkCore"
             },
             {
-              "id": "Microsoft.EntityFrameworkCore.SqlServer",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.EntityFrameworkCore.SqlServer"
             },
             {
-              "id": "Microsoft.Extensions.DependencyInjection",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.Extensions.DependencyInjection"
             },
             {
-              "id": "Serilog",
-              "version": "4.4.0"
+              "version": "4.4.0",
+              "id": "Serilog"
             },
             {
-              "id": "System.Security.Cryptography.Pkcs",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "System.Security.Cryptography.Pkcs"
             },
             {
-              "id": "System.Security.Cryptography.ProtectedData",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "System.Security.Cryptography.ProtectedData"
             }
-          ]
+          ],
+          "tfm": "net11.0"
         }
       ],
       "consumers": [
@@ -1226,23 +1352,30 @@
       "tfmAssets": [
         "net11.0"
       ],
+      "assemblyIdentities": [
+        {
+          "version": "3.0.0.0",
+          "name": "EagleViewEnt.Utilities.Testing",
+          "path": "lib/net11.0/EagleViewEnt.Utilities.Testing.dll"
+        }
+      ],
       "dependencyGroups": [
         {
-          "tfm": "net11.0",
           "dependencies": [
             {
-              "id": "Serilog",
-              "version": "4.4.0"
+              "version": "4.4.0",
+              "id": "Serilog"
             },
             {
-              "id": "xunit.v3.assert",
-              "version": "4.0.2"
+              "version": "4.0.2",
+              "id": "xunit.v3.assert"
             },
             {
-              "id": "xunit.v3.extensibility.core",
-              "version": "4.0.2"
+              "version": "4.0.2",
+              "id": "xunit.v3.extensibility.core"
             }
-          ]
+          ],
+          "tfm": "net11.0"
         }
       ],
       "consumers": [
@@ -1276,63 +1409,70 @@
       "tfmAssets": [
         "net11.0"
       ],
+      "assemblyIdentities": [
+        {
+          "version": "3.0.0.0",
+          "name": "EagleViewEnt.Utilities.Websockets",
+          "path": "lib/net11.0/EagleViewEnt.Utilities.Websockets.dll"
+        }
+      ],
       "dependencyGroups": [
         {
-          "tfm": "net11.0",
           "dependencies": [
             {
-              "id": "EagleViewEnt.Utilities.Core",
-              "version": "3.0.1.3"
+              "version": "3.0.1.3",
+              "id": "EagleViewEnt.Utilities.Core"
             },
             {
-              "id": "EagleViewEnt.Utilities.Logging",
-              "version": "3.0.1.3"
+              "version": "3.0.1.3",
+              "id": "EagleViewEnt.Utilities.Logging"
             },
             {
-              "id": "EagleViewEnt.Utilities.Serialization.Json",
-              "version": "3.0.1.3"
+              "version": "3.0.1.3",
+              "id": "EagleViewEnt.Utilities.Serialization.Json"
             },
             {
-              "id": "Serilog",
-              "version": "4.4.0"
+              "version": "4.4.0",
+              "id": "Serilog"
             },
             {
-              "id": "Ardalis.SmartEnum",
-              "version": "8.2.0"
+              "version": "8.2.0",
+              "id": "Ardalis.SmartEnum"
             },
             {
-              "id": "Microsoft.AspNetCore.Components",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.AspNetCore.Components"
             },
             {
-              "id": "Microsoft.AspNetCore.WebUtilities",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.AspNetCore.WebUtilities"
             },
             {
-              "id": "Microsoft.Extensions.DependencyInjection",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.Extensions.DependencyInjection"
             },
             {
-              "id": "Serilog.AspNetCore",
-              "version": "10.0.0"
+              "version": "10.0.0",
+              "id": "Serilog.AspNetCore"
             },
             {
-              "id": "Serilog.Settings.Configuration",
-              "version": "10.0.1"
+              "version": "10.0.1",
+              "id": "Serilog.Settings.Configuration"
             },
             {
-              "id": "Serilog.Sinks.Console",
-              "version": "6.1.1"
+              "version": "6.1.1",
+              "id": "Serilog.Sinks.Console"
             },
             {
-              "id": "Serilog.Sinks.File",
-              "version": "7.0.0"
+              "version": "7.0.0",
+              "id": "Serilog.Sinks.File"
             },
             {
-              "id": "System.Security.Cryptography.ProtectedData",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "System.Security.Cryptography.ProtectedData"
             }
-          ]
+          ],
+          "tfm": "net11.0"
         }
       ],
       "consumers": [
@@ -1366,87 +1506,94 @@
       "tfmAssets": [
         "net11.0-windows7.0"
       ],
+      "assemblyIdentities": [
+        {
+          "version": "3.0.0.0",
+          "name": "EagleViewEnt.Utilities.Windows",
+          "path": "lib/net11.0-windows7.0/EagleViewEnt.Utilities.Windows.dll"
+        }
+      ],
       "dependencyGroups": [
         {
-          "tfm": "net11.0-windows7.0",
           "dependencies": [
             {
-              "id": "EagleViewEnt.Utilities.Core",
-              "version": "3.0.1.3"
+              "version": "3.0.1.3",
+              "id": "EagleViewEnt.Utilities.Core"
             },
             {
-              "id": "EagleViewEnt.Utilities.Logging",
-              "version": "3.0.1.3"
+              "version": "3.0.1.3",
+              "id": "EagleViewEnt.Utilities.Logging"
             },
             {
-              "id": "AKSoftware.Localization.MultiLanguages",
-              "version": "6.1.0"
+              "version": "6.1.0",
+              "id": "AKSoftware.Localization.MultiLanguages"
             },
             {
-              "id": "NAudio",
-              "version": "3.2.0"
+              "version": "3.2.0",
+              "id": "NAudio"
             },
             {
-              "id": "Serilog",
-              "version": "4.4.0"
+              "version": "4.4.0",
+              "id": "Serilog"
             },
             {
-              "id": "System.Management",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "System.Management"
             },
             {
-              "id": "System.Security.Cryptography.Xml",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "System.Security.Cryptography.Xml"
             },
             {
-              "id": "System.ServiceProcess.ServiceController",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "System.ServiceProcess.ServiceController"
             },
             {
-              "id": "System.Speech",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "System.Speech"
             },
             {
-              "id": "Ardalis.SmartEnum",
-              "version": "8.2.0"
+              "version": "8.2.0",
+              "id": "Ardalis.SmartEnum"
             },
             {
-              "id": "Microsoft.AspNetCore.Components",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.AspNetCore.Components"
             },
             {
-              "id": "Microsoft.AspNetCore.WebUtilities",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.AspNetCore.WebUtilities"
             },
             {
-              "id": "Microsoft.Extensions.DependencyInjection",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "Microsoft.Extensions.DependencyInjection"
             },
             {
-              "id": "Serilog.AspNetCore",
-              "version": "10.0.0"
+              "version": "10.0.0",
+              "id": "Serilog.AspNetCore"
             },
             {
-              "id": "Serilog.Settings.Configuration",
-              "version": "10.0.1"
+              "version": "10.0.1",
+              "id": "Serilog.Settings.Configuration"
             },
             {
-              "id": "Serilog.Sinks.Console",
-              "version": "6.1.1"
+              "version": "6.1.1",
+              "id": "Serilog.Sinks.Console"
             },
             {
-              "id": "Serilog.Sinks.File",
-              "version": "7.0.0"
+              "version": "7.0.0",
+              "id": "Serilog.Sinks.File"
             },
             {
-              "id": "System.Security.Cryptography.Pkcs",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "System.Security.Cryptography.Pkcs"
             },
             {
-              "id": "System.Security.Cryptography.ProtectedData",
-              "version": "11.0.0"
+              "version": "11.0.0",
+              "id": "System.Security.Cryptography.ProtectedData"
             }
-          ]
+          ],
+          "tfm": "net11.0-windows7.0"
         }
       ],
       "consumers": [
