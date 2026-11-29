@@ -132,6 +132,9 @@ try {
 	Invoke-Case 'wrong source commit' $false 'Source commit mismatch'
 	$policy.sourceCommit = $commit; $specs[0].requiredAssets = @('ref/net11.0/missing.dll'); Save-Policy
 	Invoke-Case 'missing required asset' $false 'Required asset missing'
+	$primaryAsset = "lib/$($specs[0].tfm)/$($ids[0]).dll"
+	$specs[0].requiredAssets = @($primaryAsset, $primaryAsset); Save-Policy
+	Invoke-Case 'duplicate required asset' $false 'Duplicate required asset'
 	$specs[0].requiredAssets = @(); $specs[0].dependencies = @(@{ tfm = 'net11.0'; id = 'EagleViewEnt.Utilities.Core'; version = '3.0.1.4' }); Save-Policy
 	Invoke-Case 'internal dependency mismatch' $false 'Internal dependency mismatch'
 	$specs[0].dependencies = @()
@@ -201,6 +204,16 @@ try {
 	$zip = [IO.Compression.ZipFile]::Open($first, [IO.Compression.ZipArchiveMode]::Update)
 	try { Add-ArchiveText $zip 'lib/net10.0/legacy.dll' 'synthetic' } finally { $zip.Dispose() }
 	Invoke-Case 'unexpected framework asset' $false 'Unexpected asset TFM'
+	[IO.File]::WriteAllBytes($first, $firstBytes)
+	foreach ($assetPath in @('staticwebassets/unexpected.js', 'runtimes/win/native/unexpected.dll')) {
+		$zip = [IO.Compression.ZipFile]::Open($first, [IO.Compression.ZipArchiveMode]::Update)
+		try { Add-ArchiveText $zip $assetPath 'unexpected asset' } finally { $zip.Dispose() }
+		Invoke-Case "unexpected asset $assetPath" $false 'Unexpected archive asset'
+		[IO.File]::WriteAllBytes($first, $firstBytes)
+	}
+	$zip = [IO.Compression.ZipFile]::Open($first, [IO.Compression.ZipArchiveMode]::Update)
+	try { [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, (Join-Path $buildRoot $specs[1].buildPath), "ref/$($specs[0].tfm)/Other.dll") | Out-Null } finally { $zip.Dispose() }
+	Invoke-Case 'unexpected managed assembly' $false 'Unexpected archive asset'
 	[IO.File]::WriteAllBytes($first, $firstBytes)
 	$zip = [IO.Compression.ZipFile]::Open($first, [IO.Compression.ZipArchiveMode]::Update)
 	try { $zip.GetEntry("lib/$($specs[0].tfm)/$($ids[0]).dll").Delete() } finally { $zip.Dispose() }

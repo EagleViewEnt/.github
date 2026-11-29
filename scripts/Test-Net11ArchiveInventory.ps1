@@ -210,6 +210,22 @@ foreach ($archive in $archives) {
 		if ($null -eq $spec.dependencies) { throw "Missing dependency policy for $id" }
 		$expectedDependencies = @($spec.dependencies | ForEach-Object { "$(Require-Text $_.tfm "$id.dependencies.tfm")|$(Require-Text $_.id "$id.dependencies.id")|$(Require-Text $_.version "$id.dependencies.version")" } | Sort-Object)
 		if (Compare-Object $actualDependencies $expectedDependencies) { throw "Internal dependency mismatch for $id" }
+		$allowedAssets = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+		foreach ($path in @("$id.nuspec", '_rels/.rels', '[Content_Types].xml', 'package/services/metadata/core-properties/nuget.psmdcp', $binaryEntry)) {
+			[void]$allowedAssets.Add($path)
+		}
+		$specifiedAssets = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+		foreach ($path in $required) {
+			if ($path -match '(^/|\\|(^|/)\.\.?(/|$))' -or $path.EndsWith('/')) { throw "Invalid required asset path in ${id}: $path" }
+			if (-not $specifiedAssets.Add($path)) { throw "Duplicate required asset in ${id}: $path" }
+			if (-not $allowedAssets.Add($path) -and $path -ne $binaryEntry) { throw "Reserved required asset in ${id}: $path" }
+		}
+		if ($id -eq 'EagleViewEnt.Blazor.Authentication') {
+			foreach ($path in @('staticwebassets/js/auth-login.js', 'staticwebassets/scss/authentication.css', 'staticwebassets/scss/authentication.min.css')) { [void]$allowedAssets.Add($path) }
+		}
+		foreach ($path in $entries.Keys) {
+			if (-not $allowedAssets.Contains($path)) { throw "Unexpected archive asset in ${id}: $path" }
+		}
 		$records += [ordered]@{
 			id = $id; version = $version; archive = $archive.Name; size = $archive.Length
 			sha256 = (Get-FileHash -LiteralPath $archive.FullName -Algorithm SHA256).Hash
