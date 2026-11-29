@@ -153,7 +153,12 @@ jobs:
             $projects = @($projects | Select-Object -Unique)
 
             foreach ($project in $projects) {
-              Write-Host "🔨 Building: $project"
+              Write-Host "🔨 Restoring and building: $project"
+              dotnet restore "$project"
+              if ($LASTEXITCODE -ne 0) {
+                Write-Error "Restore failed for: $project"
+                exit $LASTEXITCODE
+              }
               dotnet build "$project" --no-restore --configuration ${{ inputs.build-config }}
 
               if ($LASTEXITCODE -ne 0) {
