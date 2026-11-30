@@ -1,0 +1,14 @@
+{
+  "packages": [
+    {
+      "id": "EagleViewEnt.Utilities.Core",
+      "version": "3.0.1.4",
+      "sha256": "82DDDDCD65EDE4BC39F41B704FCC25C39F7FFD563E925125D963E87DC8E21737"
+    },
+    {
+      "id": "EagleViewEnt.Utilities.Logging",
+      "version": "3.0.1.4",
+      "sha256": "D8D1E5F4673C10E9282908020FB264826D434141AFF10F8580AF061FCEAE0451"
+    }
+  ]
+}

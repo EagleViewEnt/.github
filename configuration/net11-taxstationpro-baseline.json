@@ -1,0 +1,3029 @@
+{
+  "schemaVersion": 1,
+  "packages": [
+    {
+      "project": "App\\src\\EagleViewEnt.TaxStationPro.App.Application\\EagleViewEnt.TaxStationPro.App.Application.csproj",
+      "id": "EagleViewEnt.TaxStationPro.App.Application",
+      "assemblyName": "EagleViewEnt.TaxStationPro.App.Application",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [],
+      "dependencies": [
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.App.Domain",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Encryption",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Financial",
+          "version": "3.0.1.4"
+        }
+      ]
+    },
+    {
+      "project": "App\\src\\EagleViewEnt.TaxStationPro.App.Domain\\EagleViewEnt.TaxStationPro.App.Domain.csproj",
+      "id": "EagleViewEnt.TaxStationPro.App.Domain",
+      "assemblyName": "EagleViewEnt.TaxStationPro.App.Domain",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [],
+      "dependencies": [
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Encryption",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Financial",
+          "version": "3.0.1.4"
+        }
+      ]
+    },
+    {
+      "project": "App\\src\\EagleViewEnt.TaxStationPro.App.Infrastructure\\EagleViewEnt.TaxStationPro.App.Infrastructure.csproj",
+      "id": "EagleViewEnt.TaxStationPro.App.Infrastructure",
+      "assemblyName": "EagleViewEnt.TaxStationPro.App.Infrastructure",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [
+        "lib/net11.0-windows7.0/EagleViewEnt.TaxStationPro.App.Infrastructure.runtimeconfig.json"
+      ],
+      "dependencies": [
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.RazorComponents",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.UI",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.App.Application",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.App.Domain",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.CartServices.Abstractions",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.Payments.Cash.Abstraction",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.EFCore",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Encryption",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Financial",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Infrastructure",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Localization",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Logging",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Json",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Windows",
+          "version": "3.0.1.4"
+        }
+      ]
+    },
+    {
+      "project": "App\\src\\EagleViewEnt.TaxStationPro.App.Razor.LayoutPrimitives\\EagleViewEnt.TaxStationPro.Razor.LayoutPrimitives.csproj",
+      "id": "EagleViewEnt.TaxStationPro.Razor.LayoutPrimitives",
+      "assemblyName": "EagleViewEnt.TaxStationPro.Razor.LayoutPrimitives",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [
+        "build/EagleViewEnt.TaxStationPro.Razor.LayoutPrimitives.PackageAssets.json",
+        "build/EagleViewEnt.TaxStationPro.Razor.LayoutPrimitives.targets",
+        "build/Microsoft.AspNetCore.StaticWebAssets.targets",
+        "buildMultiTargeting/EagleViewEnt.TaxStationPro.Razor.LayoutPrimitives.targets",
+        "buildTransitive/EagleViewEnt.TaxStationPro.Razor.LayoutPrimitives.targets",
+        "staticwebassets/scss/layout-primitives.css",
+        "staticwebassets/scss/layout-primitives.scss",
+        "staticwebassets/scss/layout/_kiosk-page.scss"
+      ],
+      "dependencies": [
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.RazorComponents",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.UI",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.App.Infrastructure",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.EFCore",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Encryption",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Financial",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Infrastructure",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Localization",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Logging",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Json",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Windows",
+          "version": "3.0.1.4"
+        }
+      ]
+    },
+    {
+      "project": "App\\src\\EagleViewEnt.TaxStationPro.App.Razor\\EagleViewEnt.TaxStationPro.App.Razor.csproj",
+      "id": "EagleViewEnt.TaxStationPro.App.Razor",
+      "assemblyName": "EagleViewEnt.TaxStationPro.App.Razor",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [
+        "build/EagleViewEnt.TaxStationPro.App.Razor.PackageAssets.json",
+        "build/EagleViewEnt.TaxStationPro.App.Razor.targets",
+        "build/Microsoft.AspNetCore.StaticWebAssets.targets",
+        "buildMultiTargeting/EagleViewEnt.TaxStationPro.App.Razor.targets",
+        "buildTransitive/EagleViewEnt.TaxStationPro.App.Razor.targets",
+        "content/jsconfig.json",
+        "contentFiles/any/net11.0-windows7.0/jsconfig.json",
+        "lib/net11.0-windows7.0/es-MX/EagleViewEnt.TaxStationPro.App.Razor.resources.dll",
+        "lib/net11.0-windows7.0/vi-VN/EagleViewEnt.TaxStationPro.App.Razor.resources.dll",
+        "staticwebassets/assets/css/open-iconic/FONT-LICENSE",
+        "staticwebassets/assets/css/open-iconic/ICON-LICENSE",
+        "staticwebassets/assets/css/open-iconic/README.md",
+        "staticwebassets/assets/css/open-iconic/font/css/open-iconic-bootstrap.min.css",
+        "staticwebassets/assets/css/open-iconic/font/fonts/open-iconic.eot",
+        "staticwebassets/assets/css/open-iconic/font/fonts/open-iconic.otf",
+        "staticwebassets/assets/css/open-iconic/font/fonts/open-iconic.svg",
+        "staticwebassets/assets/css/open-iconic/font/fonts/open-iconic.ttf",
+        "staticwebassets/assets/css/open-iconic/font/fonts/open-iconic.woff",
+        "staticwebassets/assets/css/site.css",
+        "staticwebassets/assets/img/Checkout/bill-acceptor-tray.png",
+        "staticwebassets/assets/img/Checkout/card-reader.png",
+        "staticwebassets/assets/img/Checkout/card.png",
+        "staticwebassets/assets/img/Checkout/cash.png",
+        "staticwebassets/assets/img/Checkout/check-1.png",
+        "staticwebassets/assets/img/Checkout/check-instr.svg",
+        "staticwebassets/assets/img/Checkout/check-scanner.png",
+        "staticwebassets/assets/img/Checkout/check-vertical.svg",
+        "staticwebassets/assets/img/Checkout/check.png",
+        "staticwebassets/assets/img/Checkout/check.svg",
+        "staticwebassets/assets/img/Checkout/checkout.png",
+        "staticwebassets/assets/img/Checkout/credit-card.png",
+        "staticwebassets/assets/img/Checkout/debit-card.png",
+        "staticwebassets/assets/img/Checkout/drivers-license-back.png",
+        "staticwebassets/assets/img/Checkout/drivers-license-scan.png",
+        "staticwebassets/assets/img/Checkout/g1445.png",
+        "staticwebassets/assets/img/Checkout/hundred-dollars.png",
+        "staticwebassets/assets/img/Checkout/insert-cash-light.png",
+        "staticwebassets/assets/img/Checkout/insert-cash.png",
+        "staticwebassets/assets/img/Checkout/no-check.svg",
+        "staticwebassets/assets/img/Receipt/printer-unavailable.png",
+        "staticwebassets/assets/img/Receipt/printer-warning.png",
+        "staticwebassets/assets/img/Receipt/receipt-printing.png",
+        "staticwebassets/assets/img/Search/barcode-scanner-128.png",
+        "staticwebassets/assets/img/Search/barcode-scanner-2.png",
+        "staticwebassets/assets/img/Search/barcode-scanner-400.png",
+        "staticwebassets/assets/img/Search/barcode-scanner-64.png",
+        "staticwebassets/assets/img/Search/barcode-scanner-light-theme-128.png",
+        "staticwebassets/assets/img/Search/barcode-scanner.png",
+        "staticwebassets/assets/img/Search/barcode-scanner.svg",
+        "staticwebassets/assets/img/favicon.png",
+        "staticwebassets/assets/img/logo-788x740.png",
+        "staticwebassets/assets/img/logo.png",
+        "staticwebassets/assets/img/start-graphic-2.png",
+        "staticwebassets/assets/img/tsp.ico",
+        "staticwebassets/assets/img/tsp128x128.png",
+        "staticwebassets/assets/img/tsp16x16.png",
+        "staticwebassets/assets/img/tsp256x256.png",
+        "staticwebassets/assets/img/tsp32x32.png",
+        "staticwebassets/assets/img/tsp48x48.png",
+        "staticwebassets/assets/img/tsp64x64.png",
+        "staticwebassets/assets/js/kiosk-main.js",
+        "staticwebassets/assets/js/kiosk-reconnect.js",
+        "staticwebassets/assets/js/receipt.js",
+        "staticwebassets/assets/js/third-party/html2canvas.min.js",
+        "staticwebassets/assets/js/third-party/jquery-3.7.1.min.js",
+        "staticwebassets/scss/components/app.zip",
+        "staticwebassets/scss/layout.zip",
+        "staticwebassets/scss/taxstationpro.css"
+      ],
+      "dependencies": [
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.Authentication",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.RazorComponents",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.UI",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.App.Application",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.App.Shared.UI",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.CartServices.Infrastructure",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.CartServices.Razor",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.Payments.Ach.Razor",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.Payments.Card.Razor",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.Payments.Cash.Razor",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.EFCore",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Encryption",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Financial",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Infrastructure",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Localization",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Logging",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Mapping",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Json",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Xml",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Windows",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Vendor.Kiosk.TaxStationPro.Infrastructure",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Vendor.PointAndPay.TaxStationPro.Infrastructure",
+          "version": "$release"
+        }
+      ]
+    },
+    {
+      "project": "App\\src\\EagleViewEnt.TaxStationPro.App.Shared.UI\\EagleViewEnt.TaxStationPro.App.Shared.UI.csproj",
+      "id": "EagleViewEnt.TaxStationPro.App.Shared.UI",
+      "assemblyName": "EagleViewEnt.TaxStationPro.App.Shared.UI",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [
+        "build/EagleViewEnt.TaxStationPro.App.Shared.UI.PackageAssets.json",
+        "build/EagleViewEnt.TaxStationPro.App.Shared.UI.targets",
+        "build/Microsoft.AspNetCore.StaticWebAssets.targets",
+        "buildMultiTargeting/EagleViewEnt.TaxStationPro.App.Shared.UI.targets",
+        "buildTransitive/EagleViewEnt.TaxStationPro.App.Shared.UI.targets",
+        "staticwebassets/scss/_evui-visibility.scss",
+        "staticwebassets/scss/shared-ui.css"
+      ],
+      "dependencies": [
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.RazorComponents",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.UI",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.App.Infrastructure",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.CartServices.Abstractions",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.EFCore",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Encryption",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Financial",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Infrastructure",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Localization",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Logging",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Json",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Windows",
+          "version": "3.0.1.4"
+        }
+      ]
+    },
+    {
+      "project": "Cart\\src\\EagleViewEnt.TaxStationPro.CartServices.Abstractions\\EagleViewEnt.TaxStationPro.CartServices.Abstraction.csproj",
+      "id": "EagleViewEnt.TaxStationPro.CartServices.Abstractions",
+      "assemblyName": "EagleViewEnt.TaxStationPro.CartServices.Abstractions",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [],
+      "dependencies": [
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Encryption",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Financial",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Json",
+          "version": "3.0.1.4"
+        }
+      ]
+    },
+    {
+      "project": "Cart\\src\\EagleViewEnt.TaxStationPro.CartServices.Core\\EagleViewEnt.TaxStationPro.CartServices.Core.csproj",
+      "id": "EagleViewEnt.TaxStationPro.CartServices.Core",
+      "assemblyName": "EagleViewEnt.TaxStationPro.CartServices.Core",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [],
+      "dependencies": [
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.CartServices.Abstractions",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Encryption",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Financial",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Json",
+          "version": "3.0.1.4"
+        }
+      ]
+    },
+    {
+      "project": "Cart\\src\\EagleViewEnt.TaxStationPro.CartServices.Infrastructure\\EagleViewEnt.TaxStationPro.CartServices.Infrastructure.csproj",
+      "id": "EagleViewEnt.TaxStationPro.CartServices.Infrastructure",
+      "assemblyName": "EagleViewEnt.TaxStationPro.CartServices.Infrastructure",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [
+        "lib/net11.0-windows7.0/EagleViewEnt.TaxStationPro.CartServices.Infrastructure.runtimeconfig.json"
+      ],
+      "dependencies": [
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.RazorComponents",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.UI",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.App.Infrastructure",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.CartServices.Abstractions",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.CartServices.Core",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.EFCore",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Encryption",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Financial",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Infrastructure",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Localization",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Logging",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Mapping",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Json",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Windows",
+          "version": "3.0.1.4"
+        }
+      ]
+    },
+    {
+      "project": "Cart\\src\\EagleViewEnt.TaxStationPro.CartServices.Razor\\EagleViewEnt.TaxStationPro.CartServices.Razor.csproj",
+      "id": "EagleViewEnt.TaxStationPro.CartServices.Razor",
+      "assemblyName": "EagleViewEnt.TaxStationPro.CartServices.Razor",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [
+        "build/EagleViewEnt.TaxStationPro.CartServices.Razor.PackageAssets.json",
+        "build/EagleViewEnt.TaxStationPro.CartServices.Razor.targets",
+        "build/Microsoft.AspNetCore.StaticWebAssets.targets",
+        "buildMultiTargeting/EagleViewEnt.TaxStationPro.CartServices.Razor.targets",
+        "buildTransitive/EagleViewEnt.TaxStationPro.CartServices.Razor.targets",
+        "staticwebassets/background.png",
+        "staticwebassets/scss/cart.css",
+        "staticwebassets/scss/cart.scss"
+      ],
+      "dependencies": [
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.RazorComponents",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.UI",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.App.Infrastructure",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.App.Shared.UI",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.CartServices.Abstractions",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.CartServices.Core",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.EFCore",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Encryption",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Financial",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Infrastructure",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Localization",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Logging",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Json",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Windows",
+          "version": "3.0.1.4"
+        }
+      ]
+    },
+    {
+      "project": "Customers\\Navajo\\src\\EagleViewEnt.Customer.Navajo.TaxStationPro.Composition\\EagleViewEnt.Customer.Navajo.TaxStationPro.Composition.csproj",
+      "id": "EagleViewEnt.Customer.Navajo.TaxStationPro.Composition",
+      "assemblyName": "EagleViewEnt.Customer.Navajo.TaxStationPro.Composition",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [],
+      "dependencies": [
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.RazorComponents",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.UI",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Customer.Navajo.TaxStationPro.Infrastructure",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.EFCore",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Encryption",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Financial",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Infrastructure",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Localization",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Logging",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Json",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Windows",
+          "version": "3.0.1.4"
+        }
+      ]
+    },
+    {
+      "project": "Customers\\Navajo\\src\\EagleViewEnt.Customer.Navajo.TaxStationPro.Infrastructure\\EagleViewEnt.Customer.Navajo.TaxStationPro.Infrastructure.csproj",
+      "id": "EagleViewEnt.Customer.Navajo.TaxStationPro.Infrastructure",
+      "assemblyName": "EagleViewEnt.Customer.Navajo.TaxStationPro.Infrastructure",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [
+        "lib/net11.0-windows7.0/EagleViewEnt.Customer.Navajo.TaxStationPro.Infrastructure.runtimeconfig.json"
+      ],
+      "dependencies": [
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.RazorComponents",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.UI",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.App.Infrastructure",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.EFCore",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Encryption",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Financial",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Infrastructure",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Localization",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Logging",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Json",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Windows",
+          "version": "3.0.1.4"
+        }
+      ]
+    },
+    {
+      "project": "Customers\\Riverside\\src\\EagleViewEnt.Customer.Riverside.TaxStationPro.Abstractions\\EagleViewEnt.Customer.Riverside.TaxStationPro.Abstractions.csproj",
+      "id": "EagleViewEnt.Customer.Riverside.TaxStationPro.Abstractions",
+      "assemblyName": "EagleViewEnt.Customer.Riverside.TaxStationPro.Abstractions",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [],
+      "dependencies": []
+    },
+    {
+      "project": "Customers\\Riverside\\src\\EagleViewEnt.Customer.Riverside.TaxStationPro.Composition\\EagleViewEnt.Customer.Riverside.TaxStationPro.Composition.csproj",
+      "id": "EagleViewEnt.Customer.Riverside.TaxStationPro.Composition",
+      "assemblyName": "EagleViewEnt.Customer.Riverside.TaxStationPro.Composition",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [],
+      "dependencies": [
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.Authentication",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.RazorComponents",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.UI",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Customer.Riverside.TaxStationPro.Diagnostics.Razor",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Customer.Riverside.TaxStationPro.Infrastructure",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Customer.Riverside.TaxStationPro.Razor",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Customer.Riverside.TaxStationPro.Reports",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.EFCore",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Encryption",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Financial",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Infrastructure",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Localization",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Logging",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Mapping",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Json",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Xml",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Windows",
+          "version": "3.0.1.4"
+        }
+      ]
+    },
+    {
+      "project": "Customers\\Riverside\\src\\EagleViewEnt.Customer.Riverside.TaxStationPro.Core\\EagleViewEnt.Customer.Riverside.TaxStationPro.Core.csproj",
+      "id": "EagleViewEnt.Customer.Riverside.TaxStationPro.Core",
+      "assemblyName": "EagleViewEnt.Customer.Riverside.TaxStationPro.Core",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [],
+      "dependencies": [
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Customer.Riverside.TaxStationPro.Abstractions",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.CartServices.Abstractions",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Encryption",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Financial",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Mapping",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Json",
+          "version": "3.0.1.4"
+        }
+      ]
+    },
+    {
+      "project": "Customers\\Riverside\\src\\EagleViewEnt.Customer.Riverside.TaxStationPro.Diagnostics.Razor\\EagleViewEnt.Customer.Riverside.TaxStationPro.Diagnostics.Razor.csproj",
+      "id": "EagleViewEnt.Customer.Riverside.TaxStationPro.Diagnostics.Razor",
+      "assemblyName": "EagleViewEnt.Customer.Riverside.TaxStationPro.Diagnostics.Razor",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [],
+      "dependencies": [
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.Authentication",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.RazorComponents",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.UI",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Customer.Riverside.TaxStationPro.Infrastructure",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Customer.Riverside.TaxStationPro.Razor",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.App.Razor",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.EFCore",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Encryption",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Financial",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Infrastructure",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Localization",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Logging",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Mapping",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Json",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Xml",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Windows",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Vendor.Kiosk.TaxStationPro.Abstractions",
+          "version": "$release"
+        }
+      ]
+    },
+    {
+      "project": "Customers\\Riverside\\src\\EagleViewEnt.Customer.Riverside.TaxStationPro.Infrastructure\\EagleViewEnt.Customer.Riverside.TaxStationPro.Infrastructure.csproj",
+      "id": "EagleViewEnt.Customer.Riverside.TaxStationPro.Infrastructure",
+      "assemblyName": "EagleViewEnt.Customer.Riverside.TaxStationPro.Infrastructure",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [
+        "lib/net11.0-windows7.0/EagleViewEnt.Customer.Riverside.TaxStationPro.Infrastructure.runtimeconfig.json"
+      ],
+      "dependencies": [
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.RazorComponents",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.UI",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Customer.Riverside.TaxStationPro.Abstractions",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Customer.Riverside.TaxStationPro.Core",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.App.Infrastructure",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.CartServices.Abstractions",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.Payments.Cash.Abstraction",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.EFCore",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Encryption",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Financial",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Infrastructure",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Localization",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Logging",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Mapping",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Json",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Windows",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Vendor.Kiosk.TaxStationPro.Abstractions",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Vendor.Kiosk.TaxStationPro.Infrastructure",
+          "version": "$release"
+        }
+      ]
+    },
+    {
+      "project": "Customers\\Riverside\\src\\EagleViewEnt.Customer.Riverside.TaxStationPro.Razor\\EagleViewEnt.Customer.Riverside.TaxStationPro.Razor.csproj",
+      "id": "EagleViewEnt.Customer.Riverside.TaxStationPro.Razor",
+      "assemblyName": "EagleViewEnt.Customer.Riverside.TaxStationPro.Razor",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [
+        "build/EagleViewEnt.Customer.Riverside.TaxStationPro.Razor.PackageAssets.json",
+        "build/EagleViewEnt.Customer.Riverside.TaxStationPro.Razor.targets",
+        "build/Microsoft.AspNetCore.StaticWebAssets.targets",
+        "buildMultiTargeting/EagleViewEnt.Customer.Riverside.TaxStationPro.Razor.targets",
+        "buildTransitive/EagleViewEnt.Customer.Riverside.TaxStationPro.Razor.targets",
+        "staticwebassets/assets/img/add-bill-to-cart.png",
+        "staticwebassets/assets/img/barcode-scanner-2.png",
+        "staticwebassets/assets/img/black-felt.png",
+        "staticwebassets/scss/riverside.css",
+        "staticwebassets/scss/riverside.scss"
+      ],
+      "dependencies": [
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.RazorComponents",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.UI",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Customer.Riverside.TaxStationPro.Abstractions",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Customer.Riverside.TaxStationPro.Core",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Customer.Riverside.TaxStationPro.Infrastructure",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.CartServices.Abstractions",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.CartServices.Razor",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.Payments.Cash.Abstraction",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.EFCore",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Encryption",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Financial",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Infrastructure",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Localization",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Logging",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Mapping",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Json",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Xml",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Windows",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Vendor.Kiosk.TaxStationPro.Abstractions",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Vendor.Kiosk.TaxStationPro.Infrastructure",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Vendor.PointAndPay.TaxStationPro.Infrastructure",
+          "version": "$release"
+        }
+      ]
+    },
+    {
+      "project": "Customers\\Riverside\\src\\EagleViewEnt.Customer.Riverside.TaxStationPro.Reports\\EagleViewEnt.Customer.Riverside.TaxStationPro.Reports.csproj",
+      "id": "EagleViewEnt.Customer.Riverside.TaxStationPro.Reports",
+      "assemblyName": "EagleViewEnt.Customer.Riverside.TaxStationPro.Reports",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [],
+      "dependencies": [
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.RazorComponents",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.UI",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Customer.Riverside.TaxStationPro.Core",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.App.Infrastructure",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.CartServices.Abstractions",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.Payments.Cash.Abstraction",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.EFCore",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Encryption",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Financial",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Infrastructure",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Localization",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Logging",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Mapping",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Json",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Windows",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Vendor.Kiosk.TaxStationPro.Abstractions",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Vendor.Kiosk.TaxStationPro.Infrastructure",
+          "version": "$release"
+        }
+      ]
+    },
+    {
+      "project": "Payments\\src\\Ach\\EagleViewEnt.TaxStationPro.Payments.Ach.Abstractions\\EagleViewEnt.TaxStationPro.Payments.Ach.Abstraction.csproj",
+      "id": "EagleViewEnt.TaxStationPro.Payments.Ach.Abstraction",
+      "assemblyName": "EagleViewEnt.TaxStationPro.Payments.Ach.Abstraction",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [],
+      "dependencies": [
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.CartServices.Abstractions",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Encryption",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Financial",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Json",
+          "version": "3.0.1.4"
+        }
+      ]
+    },
+    {
+      "project": "Payments\\src\\Ach\\EagleViewEnt.TaxStationPro.Payments.Ach.Core\\EagleViewEnt.TaxStationPro.Payments.Ach.Core.csproj",
+      "id": "EagleViewEnt.TaxStationPro.Payments.Ach.Core",
+      "assemblyName": "EagleViewEnt.TaxStationPro.Payments.Ach.Core",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [],
+      "dependencies": [
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.RazorComponents",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.UI",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.App.Infrastructure",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.CartServices.Abstractions",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.Payments.Ach.Abstraction",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.EFCore",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Encryption",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Financial",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Infrastructure",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Localization",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Logging",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Mapping",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Json",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Xml",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Windows",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Vendor.PointAndPay.TaxStationPro.Abstractions",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Vendor.PointAndPay.TaxStationPro.Infrastructure",
+          "version": "$release"
+        }
+      ]
+    },
+    {
+      "project": "Payments\\src\\Ach\\EagleViewEnt.TaxStationPro.Payments.Ach.Infrastructure\\EagleViewEnt.TaxStationPro.Payments.Ach.Infrastructure.csproj",
+      "id": "EagleViewEnt.TaxStationPro.Payments.Ach.Infrastructure",
+      "assemblyName": "EagleViewEnt.TaxStationPro.Payments.Ach.Infrastructure",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [
+        "lib/net11.0-windows7.0/EagleViewEnt.TaxStationPro.Payments.Ach.Infrastructure.runtimeconfig.json"
+      ],
+      "dependencies": [
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.Payments.Ach.Abstraction",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Encryption",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Financial",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Json",
+          "version": "3.0.1.4"
+        }
+      ]
+    },
+    {
+      "project": "Payments\\src\\Ach\\EagleViewEnt.TaxStationPro.Payments.Ach.Razor\\EagleViewEnt.TaxStationPro.Payments.Ach.Razor.csproj",
+      "id": "EagleViewEnt.TaxStationPro.Payments.Ach.Razor",
+      "assemblyName": "EagleViewEnt.TaxStationPro.Payments.Ach.Razor",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [
+        "build/EagleViewEnt.TaxStationPro.Payments.Ach.Razor.PackageAssets.json",
+        "build/EagleViewEnt.TaxStationPro.Payments.Ach.Razor.targets",
+        "build/Microsoft.AspNetCore.StaticWebAssets.targets",
+        "buildMultiTargeting/EagleViewEnt.TaxStationPro.Payments.Ach.Razor.targets",
+        "buildTransitive/EagleViewEnt.TaxStationPro.Payments.Ach.Razor.targets",
+        "staticwebassets/assets/img/check-vertical.png",
+        "staticwebassets/assets/img/check-vertical.svg",
+        "staticwebassets/assets/img/check.svg",
+        "staticwebassets/scss/check-payments.css",
+        "staticwebassets/scss/check-payments.scss",
+        "staticwebassets/scss/razor/_check-payment.scss",
+        "staticwebassets/scss/razor/_check-scan-info.scss",
+        "staticwebassets/scss/razor/_drivers-license-scan.scss",
+        "staticwebassets/scss/razor/_payor-info.scss",
+        "staticwebassets/scss/razor/_payor-panel.scss",
+        "staticwebassets/scss/razor/_scan-failed-body.scss"
+      ],
+      "dependencies": [
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.RazorComponents",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.UI",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.App.Infrastructure",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.App.Shared.UI",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.CartServices.Abstractions",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.CartServices.Razor",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.Payments.Ach.Abstraction",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.Payments.Ach.Core",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.Payments.Ach.Infrastructure",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.EFCore",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Encryption",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Financial",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Infrastructure",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Localization",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Logging",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Mapping",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Json",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Xml",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Windows",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Vendor.Kiosk.TaxStationPro.Abstractions",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Vendor.Kiosk.TaxStationPro.Infrastructure",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Vendor.PointAndPay.TaxStationPro.Abstractions",
+          "version": "$release"
+        }
+      ]
+    },
+    {
+      "project": "Payments\\src\\Card\\EagleViewEnt.TaxStationPro.Payments.Card.Abstractions\\EagleViewEnt.TaxStationPro.Payments.Card.Abstraction.csproj",
+      "id": "EagleViewEnt.TaxStationPro.Payments.Card.Abstraction",
+      "assemblyName": "EagleViewEnt.TaxStationPro.Payments.Card.Abstraction",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [],
+      "dependencies": [
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.CartServices.Abstractions",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Encryption",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Financial",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Logging",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Json",
+          "version": "3.0.1.4"
+        }
+      ]
+    },
+    {
+      "project": "Payments\\src\\Card\\EagleViewEnt.TaxStationPro.Payments.Card.Core\\EagleViewEnt.TaxStationPro.Payments.Card.Core.csproj",
+      "id": "EagleViewEnt.TaxStationPro.Payments.Card.Core",
+      "assemblyName": "EagleViewEnt.TaxStationPro.Payments.Card.Core",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [],
+      "dependencies": [
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.RazorComponents",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.UI",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.App.Infrastructure",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.CartServices.Abstractions",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.Payments.Card.Abstraction",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.EFCore",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Encryption",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Financial",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Infrastructure",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Localization",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Logging",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Json",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Windows",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Vendor.Kiosk.TaxStationPro.Abstractions",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Vendor.Kiosk.TaxStationPro.Infrastructure",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Vendor.PointAndPay.TaxStationPro.Abstractions",
+          "version": "$release"
+        }
+      ]
+    },
+    {
+      "project": "Payments\\src\\Card\\EagleViewEnt.TaxStationPro.Payments.Card.Diagnostics.Razor\\EagleViewEnt.TaxStationPro.Payments.Card.Diagnostics.Razor.csproj",
+      "id": "EagleViewEnt.TaxStationPro.Payments.Card.Diagnostics.Razor",
+      "assemblyName": "EagleViewEnt.TaxStationPro.Payments.Card.Diagnostics.Razor",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [],
+      "dependencies": [
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.Authentication",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.RazorComponents",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.UI",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.App.Razor",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.Payments.Card.Abstraction",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.Payments.Card.Core",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.Payments.Card.Infrastructure",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.Payments.Card.Razor",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.EFCore",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Encryption",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Financial",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Infrastructure",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Localization",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Logging",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Mapping",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Json",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Xml",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Windows",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Vendor.Kiosk.TaxStationPro.Abstractions",
+          "version": "$release"
+        }
+      ]
+    },
+    {
+      "project": "Payments\\src\\Card\\EagleViewEnt.TaxStationPro.Payments.Card.Infrastructure\\EagleViewEnt.TaxStationPro.Payments.Card.Infrastructure.csproj",
+      "id": "EagleViewEnt.TaxStationPro.Payments.Card.Infrastructure",
+      "assemblyName": "EagleViewEnt.TaxStationPro.Payments.Card.Infrastructure",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [
+        "lib/net11.0-windows7.0/EagleViewEnt.TaxStationPro.Payments.Card.Infrastructure.runtimeconfig.json"
+      ],
+      "dependencies": [
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.Payments.Card.Abstraction",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Encryption",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Financial",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Logging",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Json",
+          "version": "3.0.1.4"
+        }
+      ]
+    },
+    {
+      "project": "Payments\\src\\Card\\EagleViewEnt.TaxStationPro.Payments.Card.Razor\\EagleViewEnt.TaxStationPro.Payments.Card.Razor.csproj",
+      "id": "EagleViewEnt.TaxStationPro.Payments.Card.Razor",
+      "assemblyName": "EagleViewEnt.TaxStationPro.Payments.Card.Razor",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [
+        "build/EagleViewEnt.TaxStationPro.Payments.Card.Razor.PackageAssets.json",
+        "build/EagleViewEnt.TaxStationPro.Payments.Card.Razor.targets",
+        "build/Microsoft.AspNetCore.StaticWebAssets.targets",
+        "buildMultiTargeting/EagleViewEnt.TaxStationPro.Payments.Card.Razor.targets",
+        "buildTransitive/EagleViewEnt.TaxStationPro.Payments.Card.Razor.targets",
+        "staticwebassets/assets/img/card-reader.png",
+        "staticwebassets/scss/card-payments.css",
+        "staticwebassets/scss/card-payments.scss"
+      ],
+      "dependencies": [
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.RazorComponents",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.UI",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.App.Infrastructure",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.App.Shared.UI",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.CartServices.Abstractions",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.CartServices.Razor",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.Payments.Card.Abstraction",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.Payments.Card.Core",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.Payments.Card.Infrastructure",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.EFCore",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Encryption",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Financial",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Infrastructure",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Localization",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Logging",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Json",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Windows",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Vendor.Kiosk.TaxStationPro.Abstractions",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Vendor.Kiosk.TaxStationPro.Infrastructure",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Vendor.PointAndPay.TaxStationPro.Abstractions",
+          "version": "$release"
+        }
+      ]
+    },
+    {
+      "project": "Payments\\src\\Cash\\EagleViewEnt.TaxStationPro.Payments.Cash.Abstractions\\EagleViewEnt.TaxStationPro.Payments.Cash.Abstraction.csproj",
+      "id": "EagleViewEnt.TaxStationPro.Payments.Cash.Abstraction",
+      "assemblyName": "EagleViewEnt.TaxStationPro.Payments.Cash.Abstraction",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [],
+      "dependencies": [
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.CartServices.Abstractions",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Encryption",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Financial",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Json",
+          "version": "3.0.1.4"
+        }
+      ]
+    },
+    {
+      "project": "Payments\\src\\Cash\\EagleViewEnt.TaxStationPro.Payments.Cash.Core\\EagleViewEnt.TaxStationPro.Payments.Cash.Core.csproj",
+      "id": "EagleViewEnt.TaxStationPro.Payments.Cash.Core",
+      "assemblyName": "EagleViewEnt.TaxStationPro.Payments.Cash.Core",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [],
+      "dependencies": [
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.RazorComponents",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.UI",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.Payments.Cash.Abstraction",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.EFCore",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Encryption",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Financial",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Infrastructure",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Localization",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Logging",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Json",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Windows",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Vendor.Kiosk.TaxStationPro.Abstractions",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Vendor.Kiosk.TaxStationPro.Infrastructure",
+          "version": "$release"
+        }
+      ]
+    },
+    {
+      "project": "Payments\\src\\Cash\\EagleViewEnt.TaxStationPro.Payments.Cash.Infrastructure\\EagleViewEnt.TaxStationPro.Payments.Cash.Infrastructure.csproj",
+      "id": "EagleViewEnt.TaxStationPro.Payments.Cash.Infrastructure",
+      "assemblyName": "EagleViewEnt.TaxStationPro.Payments.Cash.Infrastructure",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [
+        "lib/net11.0-windows7.0/EagleViewEnt.TaxStationPro.Payments.Cash.Infrastructure.runtimeconfig.json"
+      ],
+      "dependencies": [
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.Payments.Cash.Abstraction",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Encryption",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Financial",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Json",
+          "version": "3.0.1.4"
+        }
+      ]
+    },
+    {
+      "project": "Payments\\src\\Cash\\EagleViewEnt.TaxStationPro.Payments.Cash.Razor\\EagleViewEnt.TaxStationPro.Payments.Cash.Razor.csproj",
+      "id": "EagleViewEnt.TaxStationPro.Payments.Cash.Razor",
+      "assemblyName": "EagleViewEnt.TaxStationPro.Payments.Cash.Razor",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [
+        "build/EagleViewEnt.TaxStationPro.Payments.Cash.Razor.PackageAssets.json",
+        "build/EagleViewEnt.TaxStationPro.Payments.Cash.Razor.targets",
+        "build/Microsoft.AspNetCore.StaticWebAssets.targets",
+        "buildMultiTargeting/EagleViewEnt.TaxStationPro.Payments.Cash.Razor.targets",
+        "buildTransitive/EagleViewEnt.TaxStationPro.Payments.Cash.Razor.targets",
+        "staticwebassets/assets/img/insert-cash-light.png",
+        "staticwebassets/assets/img/insert-cash.png",
+        "staticwebassets/scss/_cash-payment.scss",
+        "staticwebassets/scss/cash-payments.css",
+        "staticwebassets/scss/cash-payments.scss"
+      ],
+      "dependencies": [
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.RazorComponents",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.UI",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.App.Infrastructure",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.App.Shared.UI",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.Payments.Cash.Abstraction",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.Payments.Cash.Core",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.EFCore",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Encryption",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Financial",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Infrastructure",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Localization",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Logging",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Mapping",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Json",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Windows",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Vendor.Kiosk.TaxStationPro.Infrastructure",
+          "version": "$release"
+        }
+      ]
+    },
+    {
+      "project": "Profiles\\src\\EagleViewEnt.TaxStationPro.Profiles\\Merced\\EagleViewEnt.TaxStationPro.Profiles.Merced.csproj",
+      "id": "EagleViewEnt.TaxStationPro.Profiles.Merced",
+      "assemblyName": "EagleViewEnt.TaxStationPro.Profiles.Merced",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [
+        "lib/net11.0-windows7.0/EagleViewEnt.TaxStationPro.Profiles.Merced.xml"
+      ],
+      "dependencies": []
+    },
+    {
+      "project": "Profiles\\src\\EagleViewEnt.TaxStationPro.Profiles\\Riverside\\EagleViewEnt.TaxStationPro.Profiles.Riverside.csproj",
+      "id": "EagleViewEnt.TaxStationPro.Profiles.Riverside",
+      "assemblyName": "EagleViewEnt.TaxStationPro.Profiles.Riverside",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [
+        "lib/net11.0-windows7.0/EagleViewEnt.TaxStationPro.Profiles.Riverside.xml"
+      ],
+      "dependencies": []
+    },
+    {
+      "project": "Vendors\\Kiosk\\src\\EagleViewEnt.Vendor.Kiosk.TaxStationPro.Abstractions\\EagleViewEnt.Vendor.Kiosk.TaxStationPro.Abstractions.csproj",
+      "id": "EagleViewEnt.Vendor.Kiosk.TaxStationPro.Abstractions",
+      "assemblyName": "EagleViewEnt.Vendor.Kiosk.TaxStationPro.Abstractions",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [],
+      "dependencies": [
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.RazorComponents",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.UI",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.App.Infrastructure",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.Payments.Cash.Abstraction",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.EFCore",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Encryption",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Financial",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Infrastructure",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Localization",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Logging",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Json",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Windows",
+          "version": "3.0.1.4"
+        }
+      ]
+    },
+    {
+      "project": "Vendors\\Kiosk\\src\\EagleViewEnt.Vendor.Kiosk.TaxStationPro.Diagnostics.Razor\\EagleViewEnt.Vendor.Kiosk.TaxStationPro.Diagnostics.Razor.csproj",
+      "id": "EagleViewEnt.Vendor.Kiosk.TaxStationPro.Diagnostics.Razor",
+      "assemblyName": "EagleViewEnt.Vendor.Kiosk.TaxStationPro.Diagnostics.Razor",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [
+        "build/EagleViewEnt.Vendor.Kiosk.TaxStationPro.Diagnostics.Razor.PackageAssets.json",
+        "build/EagleViewEnt.Vendor.Kiosk.TaxStationPro.Diagnostics.Razor.targets",
+        "build/Microsoft.AspNetCore.StaticWebAssets.targets",
+        "buildMultiTargeting/EagleViewEnt.Vendor.Kiosk.TaxStationPro.Diagnostics.Razor.targets",
+        "buildTransitive/EagleViewEnt.Vendor.Kiosk.TaxStationPro.Diagnostics.Razor.targets",
+        "staticwebassets/scss/components/_barcode.scss",
+        "staticwebassets/scss/components/_bill-acceptor.scss",
+        "staticwebassets/scss/components/_bill-dispenser.scss",
+        "staticwebassets/scss/components/_camera.scss",
+        "staticwebassets/scss/components/_check-scanner.scss",
+        "staticwebassets/scss/components/_coin-dispenser.scss",
+        "staticwebassets/scss/components/_led-board.scss",
+        "staticwebassets/scss/components/_printer.scss",
+        "staticwebassets/scss/kiosk-diagnostics.css",
+        "staticwebassets/scss/kiosk-diagnostics.scss"
+      ],
+      "dependencies": [
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.Authentication",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.RazorComponents",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.UI",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.App.Infrastructure",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.App.Razor",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.Payments.Cash.Abstraction",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.EFCore",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Encryption",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Financial",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Infrastructure",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Localization",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Logging",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Mapping",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Json",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Xml",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Windows",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Vendor.Kiosk.TaxStationPro.Abstractions",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Vendor.Kiosk.TaxStationPro.Infrastructure",
+          "version": "$release"
+        }
+      ]
+    },
+    {
+      "project": "Vendors\\Kiosk\\src\\EagleViewEnt.Vendor.Kiosk.TaxStationPro.Infrastructure\\EagleViewEnt.Vendor.Kiosk.TaxStationPro.Infrastructure.csproj",
+      "id": "EagleViewEnt.Vendor.Kiosk.TaxStationPro.Infrastructure",
+      "assemblyName": "EagleViewEnt.Vendor.Kiosk.TaxStationPro.Infrastructure",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [
+        "lib/net11.0-windows7.0/EagleViewEnt.Vendor.Kiosk.TaxStationPro.Infrastructure.runtimeconfig.json"
+      ],
+      "dependencies": [
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.RazorComponents",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.UI",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.App.Infrastructure",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.Payments.Cash.Abstraction",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.EFCore",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Encryption",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Financial",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Infrastructure",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Localization",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Logging",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Json",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Windows",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Vendor.Kiosk.TaxStationPro.Abstractions",
+          "version": "$release"
+        }
+      ]
+    },
+    {
+      "project": "Vendors\\PointAndPay\\src\\EagleViewEnt.Vendor.PointAndPay.TaxStationPro.Abstractions\\EagleViewEnt.Vendor.PointAndPay.TaxStationPro.Abstractions.csproj",
+      "id": "EagleViewEnt.Vendor.PointAndPay.TaxStationPro.Abstractions",
+      "assemblyName": "EagleViewEnt.Vendor.PointAndPay.TaxStationPro.Abstractions",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [],
+      "dependencies": [
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.RazorComponents",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.UI",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.App.Infrastructure",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.Payments.Ach.Abstraction",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.Payments.Card.Abstraction",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.EFCore",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Encryption",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Financial",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Infrastructure",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Localization",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Logging",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Json",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Windows",
+          "version": "3.0.1.4"
+        }
+      ]
+    },
+    {
+      "project": "Vendors\\PointAndPay\\src\\EagleViewEnt.Vendor.PointAndPay.TaxStationPro.Infrastructure\\EagleViewEnt.Vendor.PointAndPay.TaxStationPro.Infrastructure.csproj",
+      "id": "EagleViewEnt.Vendor.PointAndPay.TaxStationPro.Infrastructure",
+      "assemblyName": "EagleViewEnt.Vendor.PointAndPay.TaxStationPro.Infrastructure",
+      "tfm": "net11.0-windows7.0",
+      "requiredAssets": [
+        "lib/net11.0-windows7.0/EagleViewEnt.Vendor.PointAndPay.TaxStationPro.Infrastructure.runtimeconfig.json"
+      ],
+      "dependencies": [
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.RazorComponents",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Blazor.UI",
+          "version": "6.0.6.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.App.Infrastructure",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.TaxStationPro.Payments.Card.Abstraction",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.EFCore",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Encryption",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Financial",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Core",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.IO.Infrastructure",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Localization",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Logging",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Mapping",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Json",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Serialization.Xml",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Utilities.Windows",
+          "version": "3.0.1.4"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Vendor.Kiosk.TaxStationPro.Infrastructure",
+          "version": "$release"
+        },
+        {
+          "tfm": "net11.0-windows7.0",
+          "id": "EagleViewEnt.Vendor.PointAndPay.TaxStationPro.Abstractions",
+          "version": "$release"
+        }
+      ]
+    }
+  ]
+}
