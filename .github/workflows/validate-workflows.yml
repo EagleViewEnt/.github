@@ -127,6 +127,7 @@ jobs:
 
           Write-Host ""
           Write-Host "All $($files.Count) workflow file(s) valid."
+          & .\scripts\Test-Net11ReleaseRoutingFixtures.ps1
 
   publisher-fixtures:
     name: Validate release publisher fixtures
