@@ -127,3 +127,22 @@ jobs:
 
           Write-Host ""
           Write-Host "All $($files.Count) workflow file(s) valid."
+
+  publisher-fixtures:
+    name: Validate release publisher fixtures
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.100'
+      - name: Run publisher fixtures
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & .\scripts\Test-Net11ArchiveInventoryFixtures.ps1
+          & .\scripts\Test-Net11ReleaseGuardFixtures.ps1
+          & .\scripts\Test-Net11ProducerReleaseBuildFixtures.ps1
+          & .\scripts\Test-Net11ReleaseBuildSequencingFixtures.ps1
+          & .\scripts\Test-Net11TaxStationProManifestFixtures.ps1
+          & .\scripts\Test-TaxStationProRestoreEvidenceFixtures.ps1
