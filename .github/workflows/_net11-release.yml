@@ -195,6 +195,26 @@ jobs:
           try { $stream.WriteByte(0) } finally { $stream.Dispose() }
           try { & $runner @arguments; throw 'Changed archive was accepted.' } catch { if ($_.Exception.Message -notlike 'Archive size or file type mismatch:*') { throw } }
           Write-Output "Mock-published $expected validated archives; missing or invalid manifests, mismatched refs, collisions and changed bytes were rejected."
+      - name: Verify registry read capability
+        shell: pwsh
+        env:
+          PRODUCER: ${{ needs.build.outputs.producer }}
+          PACKAGES_READ_TOKEN: ${{ secrets.PACKAGES_READ_TOKEN }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          switch ($env:PRODUCER) {
+            'Utilities' { $id='EagleViewEnt.Utilities.Core'; $version='3.0.1.4' }
+            'Blazor' { $id='EagleViewEnt.Blazor.JSInterop'; $version='6.0.6.4' }
+            'TaxStationPro' { $id='EagleViewEnt.TaxStationPro.App.Domain'; $version='1.2.4' }
+            default { throw 'Unsupported release repository.' }
+          }
+          try {
+            & .\standards\scripts\Assert-Net11PackageAvailability.ps1 -PackageIds @($id) -Version $version
+            throw 'The previously published version was not found.'
+          } catch {
+            if ($_.Exception.Message -notlike 'Package version already exists:*') { throw }
+          }
+          Write-Output 'Registry read access and collision detection verified.'
 
   publish:
     name: Publish validated artifacts
