@@ -69,6 +69,9 @@ jobs:
     if: contains(fromJSON('["EagleViewEnt/Utilities","EagleViewEnt/Blazor","EagleViewEnt/Hardware","EagleViewEnt/TaxStationPro","EagleViewEnt/MedShelf","EagleViewEnt/GoFishAnglers"]'), github.repository)
     runs-on: windows-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: read
     steps:
       - name: Checkout product
         uses: actions/checkout@v4
@@ -103,6 +106,8 @@ jobs:
     name: Detect Build Mode
     runs-on: windows-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
     outputs:
       incremental: ${{ steps.mode.outputs.incremental }}
       reason: ${{ steps.mode.outputs.reason }}
@@ -172,6 +177,9 @@ jobs:
     needs: detect-mode
     if: needs.detect-mode.outputs.incremental == 'true'
     uses: ./.github/workflows/_detect-changes.yml
+    permissions:
+      contents: read
+      packages: read
     with:
       base-ref: 'main'
 
@@ -180,6 +188,9 @@ jobs:
     # FIXED: Only run if we're in full build mode OR if incremental detected actual code changes
     if: always() && needs.detect-mode.result == 'success' && (needs.detect-mode.outputs.incremental == 'false' || needs.detect-changes.outputs.has-changes == 'true')
     uses: ./.github/workflows/_setup-and-discovery.yml
+    permissions:
+      contents: read
+      packages: read
     with:
       config-file: ${{ inputs.config-file }}
       dotnet-version: ${{ inputs.dotnet-version }}
@@ -194,9 +205,13 @@ jobs:
     needs: [setup, detect-mode, detect-changes, net11-standards]
     if: >-
       always() && needs.setup.result == 'success' &&
+      !(needs.setup.outputs.publish-packages == 'true' && github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && contains(fromJSON('["EagleViewEnt/Utilities","EagleViewEnt/Blazor","EagleViewEnt/TaxStationPro"]'), github.repository)) &&
       ((contains(fromJSON('["EagleViewEnt/Utilities","EagleViewEnt/Blazor","EagleViewEnt/Hardware","EagleViewEnt/TaxStationPro","EagleViewEnt/MedShelf","EagleViewEnt/GoFishAnglers"]'), github.repository) && needs.net11-standards.result == 'success') ||
        (!contains(fromJSON('["EagleViewEnt/Utilities","EagleViewEnt/Blazor","EagleViewEnt/Hardware","EagleViewEnt/TaxStationPro","EagleViewEnt/MedShelf","EagleViewEnt/GoFishAnglers"]'), github.repository) && needs.net11-standards.result == 'skipped'))
     uses: ./.github/workflows/_build.yml
+    permissions:
+      contents: read
+      packages: read
     # Reusable workflows receive no secrets implicitly. Without this the build job
     # authenticates with the per-run token only, which cannot read 'private' org
     # packages. Declared optional in _build.yml, so repos that do not set the org
@@ -216,7 +231,7 @@ jobs:
 
   package:
     needs: [setup, build, detect-mode, detect-changes]
-    if: always() && needs.setup.outputs.publish-packages == 'true' && needs.build.result == 'success'
+    if: always() && needs.setup.outputs.publish-packages == 'true' && needs.build.result == 'success' && !contains(fromJSON('["EagleViewEnt/Utilities","EagleViewEnt/Blazor","EagleViewEnt/TaxStationPro"]'), github.repository)
     uses: ./.github/workflows/_package.yml
     secrets: inherit
     with:
@@ -231,22 +246,50 @@ jobs:
       org-name: ${{ needs.setup.outputs.org-name }}
       runner-os: ${{ inputs.runner-os }}
 
+  cohort-package:
+    needs: [setup, build]
+    if: always() && needs.setup.outputs.publish-packages == 'true' && needs.build.result == 'success' && contains(fromJSON('["EagleViewEnt/Utilities","EagleViewEnt/Blazor","EagleViewEnt/TaxStationPro"]'), github.repository)
+    uses: ./.github/workflows/_package.yml
+    permissions:
+      contents: read
+      packages: read
+    secrets: inherit
+    with:
+      dotnet-version: ${{ needs.setup.outputs.dotnet-version }}
+      build-config: ${{ needs.setup.outputs.build-config }}
+      packable-projects: ${{ needs.setup.outputs.packable-projects }}
+      org-name: ${{ needs.setup.outputs.org-name }}
+      runner-os: ${{ inputs.runner-os }}
+
+  cohort-release:
+    needs: [setup, net11-standards]
+    if: >-
+      always() && needs.setup.result == 'success' && needs.setup.outputs.publish-packages == 'true' &&
+      needs.net11-standards.result == 'success' && github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') &&
+      contains(fromJSON('["EagleViewEnt/Utilities","EagleViewEnt/Blazor","EagleViewEnt/TaxStationPro"]'), github.repository)
+    uses: ./.github/workflows/_net11-release.yml
+    permissions:
+      contents: read
+      packages: write
+    secrets: inherit
+
   summary:
-    needs: [setup, build, package, detect-mode, detect-changes]
+    needs: [setup, build, package, cohort-package, cohort-release, detect-mode, detect-changes]
     if: always()
     uses: ./.github/workflows/_summary.yml
+    permissions:
+      contents: read
+      packages: read
     with:
       mode: ${{ needs.setup.outputs.mode }}
       dotnet-version: ${{ needs.setup.outputs.dotnet-version }}
       build-config: ${{ needs.setup.outputs.build-config }}
       packable-projects: ${{ needs.setup.outputs.packable-projects }}
       setup-result: ${{ needs.setup.result }}
-      build-result: ${{ needs.build.result }}
-      # Build and test now run in one job, so they share a single result. Tests that
-      # were skipped (run-tests false, or no test projects in the changed set) are
-      # reported by the build job's own log rather than a distinct job status.
-      test-result: ${{ needs.build.result }}
-      package-result: ${{ needs.package.result }}
+      build-result: ${{ needs.cohort-release.result != 'skipped' && needs.cohort-release.result || needs.build.result }}
+      # Release build and test are validated together before the publication job.
+      test-result: ${{ needs.cohort-release.result != 'skipped' && needs.cohort-release.result || needs.build.result }}
+      package-result: ${{ contains(fromJSON('["EagleViewEnt/Utilities","EagleViewEnt/Blazor","EagleViewEnt/TaxStationPro"]'), github.repository) && (needs.cohort-release.result != 'skipped' && needs.cohort-release.result || needs.cohort-package.result) || needs.package.result }}
       # Pass build mode information
       incremental-build: ${{ needs.detect-mode.outputs.incremental }}
       incremental-reason: ${{ needs.detect-mode.outputs.reason }}
