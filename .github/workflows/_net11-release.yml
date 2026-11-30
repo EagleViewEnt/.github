@@ -1,0 +1,254 @@
+name: Validated .NET 11 release
+
+on:
+  workflow_call:
+    inputs:
+      dry-run:
+        description: Run against a local synthetic tag and a mock registry in a pull request
+        required: false
+        type: boolean
+        default: false
+    secrets:
+      PACKAGES_READ_TOKEN:
+        description: Read-only token for sibling packages and registry inventory
+        required: false
+
+jobs:
+  build:
+    name: Build and validate release artifacts
+    runs-on: windows-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      packages: read
+    outputs:
+      producer: ${{ steps.release.outputs.producer }}
+      version: ${{ steps.release.outputs.version }}
+      source-commit: ${{ steps.release.outputs.source-commit }}
+      ref: ${{ steps.release.outputs.ref }}
+      manifest-sha256: ${{ steps.release.outputs.manifest-sha256 }}
+      symbol-manifest-sha256: ${{ steps.release.outputs.symbol-manifest-sha256 }}
+    steps:
+      - name: Checkout product
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.dry-run && github.event.repository.default_branch || github.sha }}
+          path: product
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Checkout validated tooling
+        uses: actions/checkout@v4
+        with:
+          repository: EagleViewEnt/.github
+          ref: 6d07cf4bc365c348115a100e869e5328aa694631
+          path: standards
+          persist-credentials: false
+      - name: Setup .NET 11
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.100'
+      - name: Configure package source
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          dotnet nuget add source 'https://nuget.pkg.github.com/EagleViewEnt/index.json' --name EagleViewEnt
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot configure the package source.' }
+      - name: Build test pack and validate
+        id: release
+        shell: pwsh
+        env:
+          NUGET_PACKAGES: ${{ runner.temp }}\net11-package-cache
+          DRY_RUN: ${{ inputs.dry-run }}
+          SOURCE_REF: ${{ github.ref }}
+          SOURCE_EVENT: ${{ github.event_name }}
+          SOURCE_SHA: ${{ github.sha }}
+          SOURCE_REPOSITORY: ${{ github.repository }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          PACKAGES_READ_TOKEN: ${{ secrets.PACKAGES_READ_TOKEN }}
+          NuGetPackageSourceCredentials_EagleViewEnt: Username=${{ github.actor }};Password=${{ secrets.PACKAGES_READ_TOKEN }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:SOURCE_REPOSITORY -cnotmatch '^EagleViewEnt/(Utilities|Blazor|TaxStationPro)$') { throw 'Unsupported release repository.' }
+          $producer = $Matches[1]
+          if ([string]::IsNullOrWhiteSpace($env:PACKAGES_READ_TOKEN)) { throw 'PACKAGES_READ_TOKEN is required.' }
+          $product = Join-Path $env:GITHUB_WORKSPACE 'product'
+          $standards = Join-Path $env:GITHUB_WORKSPACE 'standards'
+          $release = Join-Path $env:RUNNER_TEMP 'net11-release'
+          $eventName = $env:SOURCE_EVENT
+          $ref = $env:SOURCE_REF
+          $commit = $env:SOURCE_SHA
+          if ($env:DRY_RUN -eq 'true') {
+            if ($eventName -ne 'pull_request') { throw 'Synthetic release trials require a pull request.' }
+            $version = '999.0.0'
+            $ref = "refs/tags/v$version"
+            $commit = git -C $product rev-parse HEAD
+            if ($LASTEXITCODE -ne 0) { throw 'Cannot determine trial source commit.' }
+            git -C $product tag "v$version" $commit
+            if ($LASTEXITCODE -ne 0) { throw 'Cannot create the local trial tag.' }
+            $eventName = 'push'
+          } else {
+            if ($eventName -cne 'push' -or $ref -cnotmatch '^refs/tags/v((0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:\.(0|[1-9][0-9]*))?)$') { throw 'A stable version tag push is required.' }
+            $version = $Matches[1]
+          }
+          $argsForRelease = @{ RepositoryRoot=$product; ReleaseDirectory=$release; Version=$version; SourceCommit=$commit; Ref=$ref; EventName=$eventName; Repository=$env:SOURCE_REPOSITORY; DefaultBranch=$env:DEFAULT_BRANCH }
+          if ($producer -eq 'TaxStationPro') {
+            $argsForRelease.ApprovedBaselinePath = Join-Path $standards 'configuration\net11-taxstationpro-baseline.json'
+            $argsForRelease.ApprovedBaselineSha256 = '7452E5BD43E9368E235AABEB64EA8D2E6FF4A0BEF2D300EDB3A30518923F4D68'
+            & (Join-Path $standards 'scripts\Invoke-TaxStationProReleaseBuild.ps1') @argsForRelease
+          } else {
+            $parts = @($version.Split('.') | ForEach-Object { [uint32]$_ })
+            if (@($parts | Where-Object { $_ -gt 65534 }).Count -gt 0) { throw 'Release version cannot be represented in assembly metadata.' }
+            $argsForRelease.Producer = $producer
+            $argsForRelease.AssemblyVersion = "$($parts[0]).0.0.0"
+            $argsForRelease.FileVersion = if ($parts.Count -eq 3) { "$version.0" } else { $version }
+            if ($producer -eq 'Blazor') {
+              $argsForRelease.UpstreamApprovalPath = Join-Path $standards 'configuration\net11-blazor-upstream-approval.json'
+              $argsForRelease.PackageCache = $env:NUGET_PACKAGES
+            }
+            & (Join-Path $standards 'scripts\Invoke-Net11ProducerReleaseBuild.ps1') @argsForRelease
+          }
+          $metadata = Get-Content -Raw -LiteralPath (Join-Path $release 'release.json') | ConvertFrom-Json
+          "producer=$producer" >> $env:GITHUB_OUTPUT
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "source-commit=$commit" >> $env:GITHUB_OUTPUT
+          "ref=$ref" >> $env:GITHUB_OUTPUT
+          "manifest-sha256=$($metadata.manifestSha256)" >> $env:GITHUB_OUTPUT
+          if ($producer -ne 'TaxStationPro') { "symbol-manifest-sha256=$($metadata.symbolManifestSha256)" >> $env:GITHUB_OUTPUT }
+      - name: Upload validated release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: net11-release-${{ github.run_id }}
+          path: ${{ runner.temp }}\net11-release\
+          if-no-files-found: error
+          retention-days: 7
+
+  mock-publish:
+    name: Validate mock publication
+    needs: build
+    if: inputs.dry-run
+    runs-on: windows-latest
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - name: Checkout validated tooling
+        uses: actions/checkout@v4
+        with:
+          repository: EagleViewEnt/.github
+          ref: 6d07cf4bc365c348115a100e869e5328aa694631
+          path: standards
+          persist-credentials: false
+      - name: Download validated artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: net11-release-${{ github.run_id }}
+          path: ${{ runner.temp }}\net11-release
+      - name: Validate mock push and denials
+        shell: pwsh
+        env:
+          PRODUCER: ${{ needs.build.outputs.producer }}
+          VERSION: ${{ needs.build.outputs.version }}
+          SOURCE_COMMIT: ${{ needs.build.outputs.source-commit }}
+          SOURCE_REF: ${{ needs.build.outputs.ref }}
+          MANIFEST_SHA256: ${{ needs.build.outputs.manifest-sha256 }}
+          SYMBOL_SHA256: ${{ needs.build.outputs.symbol-manifest-sha256 }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $standards = Join-Path $env:GITHUB_WORKSPACE 'standards'
+          $release = Join-Path $env:RUNNER_TEMP 'net11-release'
+          $manifestPath = Join-Path $release 'manifest.json'
+          $manifest = Get-Content -Raw -LiteralPath $manifestPath | ConvertFrom-Json
+          $registry = @{}
+          foreach ($package in $manifest.packages) { $registry[$package.id] = @() }
+          $registryPath = Join-Path $env:RUNNER_TEMP 'mock-registry.json'
+          [IO.File]::WriteAllText($registryPath, ($registry | ConvertTo-Json -Depth 10))
+          $arguments = @{ Producer=$env:PRODUCER; ManifestPath=$manifestPath; ManifestSha256=$env:MANIFEST_SHA256; PackageDirectory=(Join-Path $release 'packages'); SourceCommit=$env:SOURCE_COMMIT; Version=$env:VERSION; Ref=$env:SOURCE_REF; Mode='DryRun'; MockRegistryPath=$registryPath }
+          if ($env:PRODUCER -eq 'TaxStationPro') {
+            $arguments.NoSymbols = $true
+            $arguments.ApprovedBaselinePath = Join-Path $standards 'configuration\net11-taxstationpro-baseline.json'
+            $arguments.ApprovedBaselineSha256 = '7452E5BD43E9368E235AABEB64EA8D2E6FF4A0BEF2D300EDB3A30518923F4D68'
+          } else {
+            $arguments.SymbolManifestPath = Join-Path $release 'symbols.json'
+            $arguments.SymbolManifestSha256 = $env:SYMBOL_SHA256
+          }
+          $runner = Join-Path $standards 'scripts\Invoke-Net11ValidatedPush.ps1'
+          $output = @(& $runner @arguments)
+          $expected = if ($env:PRODUCER -eq 'TaxStationPro') { 39 } elseif ($env:PRODUCER -eq 'Utilities') { 34 } else { 8 }
+          if (@($output | Where-Object { $_ -like 'MOCK PUSH *' }).Count -ne $expected) { throw 'Mock publication inventory mismatch.' }
+          $arguments.ManifestSha256 = '0' * 64
+          try { & $runner @arguments; throw 'Invalid manifest was accepted.' } catch { if ($_.Exception.Message -ne 'Manifest hash mismatch.') { throw } }
+          $arguments.ManifestSha256 = $env:MANIFEST_SHA256
+          $arguments.ManifestPath = Join-Path $env:RUNNER_TEMP 'missing-manifest.json'
+          try { & $runner @arguments; throw 'Missing manifest was accepted.' } catch { if ($_.Exception.Message -ne 'Required manifest is missing.') { throw } }
+          $arguments.ManifestPath = $manifestPath
+          $arguments.Ref = 'refs/tags/v999.0.1'
+          try { & $runner @arguments; throw 'Incorrect release ref was accepted.' } catch { if ($_.Exception.Message -ne 'The release ref does not match the package version.') { throw } }
+          $arguments.Ref = $env:SOURCE_REF
+          $first = $manifest.packages[0]
+          $registry[$first.id] = @(@{ name=$env:VERSION })
+          [IO.File]::WriteAllText($registryPath, ($registry | ConvertTo-Json -Depth 10))
+          try { & $runner @arguments; throw 'Registry collision was accepted.' } catch { if ($_.Exception.Message -notlike 'Package version already exists:*') { throw } }
+          $registry[$first.id] = @()
+          [IO.File]::WriteAllText($registryPath, ($registry | ConvertTo-Json -Depth 10))
+          $archive = Join-Path $arguments.PackageDirectory $first.archive
+          $stream = [IO.File]::Open($archive, [IO.FileMode]::Append)
+          try { $stream.WriteByte(0) } finally { $stream.Dispose() }
+          try { & $runner @arguments; throw 'Changed archive was accepted.' } catch { if ($_.Exception.Message -notlike 'Archive size or file type mismatch:*') { throw } }
+          Write-Output "Mock-published $expected validated archives; missing or invalid manifests, mismatched refs, collisions and changed bytes were rejected."
+
+  publish:
+    name: Publish validated artifacts
+    needs: build
+    if: ${{ !inputs.dry-run }}
+    runs-on: windows-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout validated tooling
+        uses: actions/checkout@v4
+        with:
+          repository: EagleViewEnt/.github
+          ref: 6d07cf4bc365c348115a100e869e5328aa694631
+          path: standards
+          persist-credentials: false
+      - name: Setup .NET 11
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.100'
+      - name: Download validated artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: net11-release-${{ github.run_id }}
+          path: ${{ runner.temp }}\net11-release
+      - name: Configure package source
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          dotnet nuget add source 'https://nuget.pkg.github.com/EagleViewEnt/index.json' --name EagleViewEnt
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot configure the package source.' }
+      - name: Publish validated archives
+        shell: pwsh
+        env:
+          PRODUCER: ${{ needs.build.outputs.producer }}
+          VERSION: ${{ needs.build.outputs.version }}
+          SOURCE_COMMIT: ${{ needs.build.outputs.source-commit }}
+          SOURCE_REF: ${{ needs.build.outputs.ref }}
+          MANIFEST_SHA256: ${{ needs.build.outputs.manifest-sha256 }}
+          SYMBOL_SHA256: ${{ needs.build.outputs.symbol-manifest-sha256 }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PACKAGES_READ_TOKEN: ${{ secrets.PACKAGES_READ_TOKEN }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $standards = Join-Path $env:GITHUB_WORKSPACE 'standards'
+          $release = Join-Path $env:RUNNER_TEMP 'net11-release'
+          $arguments = @{ Producer=$env:PRODUCER; ManifestPath=(Join-Path $release 'manifest.json'); ManifestSha256=$env:MANIFEST_SHA256; PackageDirectory=(Join-Path $release 'packages'); SourceCommit=$env:SOURCE_COMMIT; Version=$env:VERSION; Ref=$env:SOURCE_REF; Mode='Publish' }
+          if ($env:PRODUCER -eq 'TaxStationPro') {
+            $arguments.NoSymbols = $true
+            $arguments.ApprovedBaselinePath = Join-Path $standards 'configuration\net11-taxstationpro-baseline.json'
+            $arguments.ApprovedBaselineSha256 = '7452E5BD43E9368E235AABEB64EA8D2E6FF4A0BEF2D300EDB3A30518923F4D68'
+          } else {
+            $arguments.SymbolManifestPath = Join-Path $release 'symbols.json'
+            $arguments.SymbolManifestSha256 = $env:SYMBOL_SHA256
+          }
+          & (Join-Path $standards 'scripts\Invoke-Net11ValidatedPush.ps1') @arguments
