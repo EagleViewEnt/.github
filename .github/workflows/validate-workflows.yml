@@ -146,3 +146,4 @@ jobs:
           & .\scripts\Test-Net11ReleaseBuildSequencingFixtures.ps1
           & .\scripts\Test-Net11TaxStationProManifestFixtures.ps1
           & .\scripts\Test-TaxStationProRestoreEvidenceFixtures.ps1
+          & .\scripts\Test-Net11PublicationContextFixtures.ps1

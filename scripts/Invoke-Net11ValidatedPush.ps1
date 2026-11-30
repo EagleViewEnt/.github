@@ -28,10 +28,9 @@ if ($NoSymbols -and ($Producer -ne 'TaxStationPro' -or $SymbolManifestPath -or $
 if (-not $NoSymbols -and ([string]::IsNullOrWhiteSpace($SymbolManifestPath) -or [string]::IsNullOrWhiteSpace($SymbolManifestSha256))) { throw 'A validated symbol manifest is required.' }
 if ($Mode -eq 'DryRun' -and [string]::IsNullOrWhiteSpace($MockRegistryPath)) { throw 'Dry runs require a mock registry.' }
 if ($Mode -eq 'Publish' -and -not [string]::IsNullOrWhiteSpace($MockRegistryPath)) { throw 'A mock registry cannot authorize publication.' }
-if ($Mode -eq 'Publish') { throw 'Publication is disabled until release authorization, version availability and symbol validation are integrated.' }
 if ($Mode -eq 'Publish') {
 	if ($env:GITHUB_REPOSITORY -cne "EagleViewEnt/$Producer" -or $env:GITHUB_SHA -cne $SourceCommit -or
-		$env:GITHUB_REF -cne $Ref -or $env:GITHUB_EVENT_NAME -notin @('push', 'workflow_dispatch')) {
+		$env:GITHUB_REF -cne $Ref -or $env:GITHUB_EVENT_NAME -cne 'push') {
 		throw 'The GitHub release context does not match the authorized source.'
 	}
 	if ([string]::IsNullOrWhiteSpace($env:GITHUB_TOKEN)) { throw 'The publication token is required.' }
