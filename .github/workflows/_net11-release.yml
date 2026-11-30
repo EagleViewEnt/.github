@@ -13,6 +13,10 @@ on:
         description: Read-only token for sibling packages and registry inventory
         required: false
 
+concurrency:
+  group: net11-release-${{ github.repository }}
+  cancel-in-progress: false
+
 jobs:
   build:
     name: Build and validate release artifacts
