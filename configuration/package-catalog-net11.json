@@ -1,5 +1,5 @@
 {
-  "revision": "net11-package-catalog-2026-11-29",
+  "revision": "net11-package-catalog-2026-11-30",
   "sdk": "11.0.100",
   "framework": "net11.0",
   "allowlist": [
@@ -38,7 +38,12 @@
     "EagleViewEnt.Blazor.RazorComponents": "6.0.6.4",
     "EagleViewEnt.Blazor.UI": "6.0.6.4",
     "Microsoft.AspNetCore.WebUtilities": "11.0.0",
-    "System.Security.Cryptography.Pkcs": "11.0.0"
+    "Microsoft.Data.SqlClient": "8.0.0",
+    "System.IO.Ports": "11.0.0",
+    "System.Security.Cryptography.Pkcs": "11.0.0",
+    "xunit.v3": "4.0.3",
+    "xunit.v3.assert": "4.0.3",
+    "xunit.v3.extensibility.core": "4.0.3"
   },
   "exceptions": {
     "EagleViewEnt/Utilities": {
