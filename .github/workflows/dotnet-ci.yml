@@ -291,6 +291,6 @@ jobs:
       test-result: ${{ needs.cohort-release.result != 'skipped' && needs.cohort-release.result || needs.build.result }}
       package-result: ${{ contains(fromJSON('["EagleViewEnt/Utilities","EagleViewEnt/Blazor","EagleViewEnt/TaxStationPro"]'), github.repository) && (needs.cohort-release.result != 'skipped' && needs.cohort-release.result || needs.cohort-package.result) || needs.package.result }}
       # Pass build mode information
-      incremental-build: ${{ needs.detect-mode.outputs.incremental }}
-      incremental-reason: ${{ needs.detect-mode.outputs.reason }}
+      incremental-build: ${{ (needs.detect-mode.outputs.incremental == 'true' && (needs.detect-changes.outputs.has-changes != 'true' || needs.detect-changes.outputs.changed-projects != '[]')) && 'true' || 'false' }}
+      incremental-reason: ${{ (needs.detect-changes.outputs.has-changes == 'true' && needs.detect-changes.outputs.changed-projects == '[]') && 'Change detection selected the full solution' || needs.detect-mode.outputs.reason }}
       changed-projects: ${{ (needs.detect-changes.result == 'success') && needs.detect-changes.outputs.changed-projects || '[]' }}

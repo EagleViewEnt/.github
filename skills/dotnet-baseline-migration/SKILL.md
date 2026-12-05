@@ -1,3 +1,8 @@
+---
+name: dotnet-baseline-migration
+description: Check or update the EagleViewEnt .NET 11 framework and package baseline for its six allowlisted repositories.
+---
+
 # dotnet-baseline-migration
 
 ## Purpose
@@ -17,7 +22,8 @@ Run source and catalog checks in full-cohort scope with `-Workspace <workspace>`
 1) Run the positive cohort source gate:
 
 ```powershell
-pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/Test-Net11Cohort.ps1
+$cohortWorkspace = 'D:\path\to\cohort-worktrees'
+pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/Test-Net11Cohort.ps1 -Workspace $cohortWorkspace
 ```
 
 2) Run the negative protection gate:
@@ -29,21 +35,21 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/Test-Net11NegativeGates.ps
 3) Preview catalog drift:
 
 ```powershell
-pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/Sync-Net11PackageCatalog.ps1 -Mode dry-run
+pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/Sync-Net11PackageCatalog.ps1 -Mode dry-run -Workspace $cohortWorkspace
 ```
 
 4) Verify catalog declarations:
 
 ```powershell
-pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/Test-Net11Catalog.ps1 -Workspace <workspace>
+pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/Test-Net11Catalog.ps1 -Workspace $cohortWorkspace
 ```
 
 This evaluates the central package file independently; project-specific evaluation and the resolved dependency graph require separate checks.
 
-5) Apply an approved catalog revision only in an isolated worktree:
+5) Apply an approved catalog revision only to the explicit cohort workspace containing the isolated product worktrees:
 
 ```powershell
-pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/Sync-Net11PackageCatalog.ps1 -Mode apply
+pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/Sync-Net11PackageCatalog.ps1 -Mode apply -Workspace $cohortWorkspace
 ```
 
 6) Restore, build, test, pack and audit affected repositories in producer/consumer order. Use an isolated package cache and no production feed.
@@ -52,7 +58,7 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/Sync-Net11PackageCatalog.p
 
 ## Drift Rules
 
-- Source scans reject unsupported target-framework declarations and `VersionOverride` metadata, except the exact approved Roslyn `netstandard2.0` project.
+- Source scans reject `VersionOverride` metadata in every project. The exact approved Roslyn project has a `netstandard2.0` target-framework exception.
 - Catalog scans reject mismatched or duplicate evaluated central package entries and missing required inputs.
 - Excluded repositories cannot be selected as migration targets; the gate does not inspect or alter them.
 - These scans do not prove evaluated project frameworks, resolved dependency graphs or package contents; validate those separately.
@@ -68,4 +74,4 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/Sync-Net11PackageCatalog.p
 6) Rebuild, test and run direct/transitive audits.
 7) Produce hashes and nuspec/consumer graph evidence.
 
-Production publication, push, merge and deployment require separate authorization.
+Production publication, push, merge and deployment require separate authorization. Follow the [operator workflow](../../docs/DotNet11-Migration/Operator-Workflow.md#candidate-manifest-and-release-boundary) for the shared release gates.

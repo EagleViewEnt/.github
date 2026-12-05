@@ -5,6 +5,7 @@ on:
     branches: [ main ]
   push:
     branches: [ main ]
+    tags: [ 'v*' ]
 
 permissions:
   contents: read
@@ -12,7 +13,7 @@ permissions:
 
 jobs:
   ci:
-    uses: EagleViewEnt/.github/.github/workflows/reusable-dotnet-ci.yml@main
+    uses: EagleViewEnt/.github/.github/workflows/dotnet-ci.yml@main
     with:
       dotnet-version: '11.0.x'
       build-configuration: 'Release'
@@ -22,6 +23,4 @@ jobs:
       # Update this with your projects:
       package-projects: '["src/YourProject/YourProject.csproj"]'
       org-name: 'EagleViewEnt'
-      package-access-config: '.github/package-access.json'
-    secrets:
-      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    secrets: inherit
