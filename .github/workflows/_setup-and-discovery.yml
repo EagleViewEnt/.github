@@ -93,36 +93,59 @@ jobs:
       - name: Detect workflow mode
         id: detect-mode
         shell: pwsh
+        env:
+          CI_CONFIG_FILE: ${{ inputs.config-file }}
         run: |
-          if ("${{ inputs.config-file }}" -ne "") {
-            echo "mode=config" >> $env:GITHUB_OUTPUT
-            Write-Host "⚙️ Using config-based mode with file: ${{ inputs.config-file }}"
+          if (-not [string]::IsNullOrEmpty($env:CI_CONFIG_FILE)) {
+            $config = Get-Content -LiteralPath $env:CI_CONFIG_FILE -Raw | ConvertFrom-Json -ErrorAction Stop
+            "mode=config" >> $env:GITHUB_OUTPUT
+            if ($config.packages.'auto-discover') {
+              $sdk = $config.workflow.'dotnet-version'
+              if ([string]::IsNullOrWhiteSpace($sdk)) { throw 'Package discovery requires workflow.dotnet-version.' }
+              "discovery-sdk=$sdk" >> $env:GITHUB_OUTPUT
+            }
+            Write-Host "Using config-based mode with file: $env:CI_CONFIG_FILE"
           } else {
             echo "mode=legacy" >> $env:GITHUB_OUTPUT
             Write-Host "🔧 Using legacy parameter mode"
           }
       
+      - name: Setup .NET for package discovery
+        if: steps.detect-mode.outputs.discovery-sdk != ''
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ steps.detect-mode.outputs.discovery-sdk }}
+
       - name: Load configuration
         id: config
         shell: pwsh
+        env:
+          CI_CONFIG_FILE: ${{ inputs.config-file }}
+          CI_PACKAGE_PROJECTS: ${{ inputs.package-projects }}
+          CI_DOTNET_VERSION: ${{ inputs.dotnet-version }}
+          CI_BUILD_CONFIGURATION: ${{ inputs.build-configuration }}
+          CI_RUN_TESTS: ${{ inputs.run-tests }}
+          CI_ENABLE_CODE_COVERAGE: ${{ inputs.enable-code-coverage }}
+          CI_PUBLISH_PACKAGES: ${{ inputs.publish-packages }}
+          CI_ORG_NAME: ${{ inputs.org-name }}
         run: |
           $mode = "${{ steps.detect-mode.outputs.mode }}"
           
           if ($mode -eq "config") {
             # ===== CONFIG-BASED MODE =====
-            $configPath = "${{ inputs.config-file }}"
+            $configPath = $env:CI_CONFIG_FILE
             Write-Host "================================================"
             Write-Host "   Configuration-Based Workflow"
             Write-Host "================================================"
             Write-Host "Reading config from: $configPath"
             Write-Host ""
             
-            if (-not (Test-Path $configPath)) {
+            if (-not (Test-Path -LiteralPath $configPath -PathType Leaf)) {
               Write-Error "Config file not found: $configPath"
               exit 1
             }
             
-            $config = Get-Content $configPath -Raw | ConvertFrom-Json
+            $config = Get-Content -LiteralPath $configPath -Raw | ConvertFrom-Json
             
             # Extract workflow values
             $dotnetVersion = $config.workflow.'dotnet-version'
@@ -155,9 +178,9 @@ jobs:
               Write-Host "   Exclude Patterns: $($excludePatterns -join ', ')"
               Write-Host ""
               
-              $allProjects = Get-ChildItem -Path $pattern -Recurse -ErrorAction SilentlyContinue
+              $allProjects = Get-ChildItem -Path $pattern -Recurse -File -ErrorAction SilentlyContinue
               
-              $packableProjects = $allProjects | Where-Object {
+              $packableProjects = @($allProjects | Where-Object {
                 $path = $_.FullName
                 
                 # Check exclusions
@@ -183,12 +206,8 @@ jobs:
                 # Convert to relative paths with forward slashes
                 $relativePath = $_.FullName.Replace("$PWD\", "").Replace("$PWD/", "").Replace("\", "/")
                 return $relativePath
-              }
-              
-              $packableJson = $packableProjects | ConvertTo-Json -Compress
-              if ($null -eq $packableJson -or $packableJson -eq "null") { 
-                $packableJson = "[]" 
-              }
+              })
+              $packableJson = ConvertTo-Json -InputObject $packableProjects -Compress
               
               Write-Host ""
               Write-Host "================================================"
@@ -212,13 +231,13 @@ jobs:
             Write-Host "================================================"
             Write-Host ""
             
-            $dotnetVersion = "${{ inputs.dotnet-version }}"
-            $buildConfig = "${{ inputs.build-configuration }}"
-            $runTests = "${{ inputs.run-tests }}".ToLower()
-            $codeCoverage = "${{ inputs.enable-code-coverage }}".ToLower()
-            $publishPackages = "${{ inputs.publish-packages }}".ToLower()
-            $packableJson = "${{ inputs.package-projects }}"
-            $orgName = "${{ inputs.org-name }}"
+            $dotnetVersion = $env:CI_DOTNET_VERSION
+            $buildConfig = $env:CI_BUILD_CONFIGURATION
+            $runTests = $env:CI_RUN_TESTS.ToLower()
+            $codeCoverage = $env:CI_ENABLE_CODE_COVERAGE.ToLower()
+            $publishPackages = $env:CI_PUBLISH_PACKAGES.ToLower()
+            $packableJson = $env:CI_PACKAGE_PROJECTS
+            $orgName = $env:CI_ORG_NAME
             
             # Validate required legacy parameters
             if ([string]::IsNullOrWhiteSpace($dotnetVersion)) {
@@ -235,10 +254,17 @@ jobs:
             Write-Host "   Organization: $orgName"
             Write-Host ""
             
-            if ($packableJson -and $packableJson -ne "[]") {
-              $projectCount = ($packableJson | ConvertFrom-Json).Count
-              Write-Host "📦 Package Projects: $projectCount project(s)"
+            if ([string]::IsNullOrWhiteSpace($packableJson)) {
+              $packableJson = '[]'
             }
+            $projects = ConvertFrom-Json -InputObject $packableJson -NoEnumerate -ErrorAction Stop
+            if ($projects -isnot [array] -or @($projects | Where-Object {
+              $_ -isnot [string] -or [string]::IsNullOrWhiteSpace($_) -or [IO.Path]::GetExtension($_) -notlike '*proj'
+            }).Count -gt 0) {
+              throw 'package-projects must be a JSON array of MSBuild project paths.'
+            }
+            $packableJson = ConvertTo-Json -InputObject $projects -Compress
+            Write-Host "Package projects: $($projects.Count)"
           }
           
           Write-Host ""

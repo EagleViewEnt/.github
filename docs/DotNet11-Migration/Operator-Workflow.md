@@ -16,8 +16,11 @@ The shared `dotnet-ci.yml` runs both declaration gates against the actual produc
 
 ## Preview Package Update
 
+Run from the standards checkout and point to the intended cohort worktrees.
+
 ```powershell
-pwsh -NoProfile -ExecutionPolicy Bypass -File D:\Development\_scratch\.github-net11\scripts\Sync-Net11PackageCatalog.ps1 -Mode dry-run
+$cohortWorkspace = 'D:\path\to\cohort-worktrees'
+pwsh -NoProfile -ExecutionPolicy Bypass -File scripts\Sync-Net11PackageCatalog.ps1 -Mode dry-run -Workspace $cohortWorkspace
 ```
 
 ## Apply Reversible Update
@@ -26,7 +29,7 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File D:\Development\_scratch\.github-ne
 2) Apply the approved catalog revision:
 
 ```powershell
-pwsh -NoProfile -ExecutionPolicy Bypass -File D:\Development\_scratch\.github-net11\scripts\Sync-Net11PackageCatalog.ps1 -Mode apply
+pwsh -NoProfile -ExecutionPolicy Bypass -File scripts\Sync-Net11PackageCatalog.ps1 -Mode apply -Workspace $cohortWorkspace
 ```
 
 3) Restore and build affected producers.
@@ -48,8 +51,10 @@ The historical `New-Net11CandidateManifest.ps1` is not a release gate: it uses f
 
 `Test-Net11ArchiveInventory.ps1` checks an explicitly supplied Utilities or Blazor policy against the catalog inventory, clean full-history source, nuspec identity and provenance, producer managed assembly versions in library, reference and runtime-library paths, required paths, internal dependency declarations, primary build-output hashes and any explicitly supplied upstream file hashes. Aside from the primary assembly, standard NuGet envelope and the three mandatory Authentication assets, every archive entry must appear in the policy's `requiredAssets`; unexpected static, native or managed assets fail. It writes a new manifest only after these checks pass. `Test-Net11ArchiveInventoryFixtures.ps1` exercises positive and negative synthetic archives, including Authentication static assets. This is a partial inventory gate: policy and build fingerprints must be independently established; it does not prove the build originated from the claimed checkout, independently determine all required assets, validate other managed assemblies against authoritative policy, inspect native assets, resolve dependency graphs, prove upstream hashes came from the production registry, or authorize publication.
 
-`Test-Net11ManifestArtifacts.ps1` compares an expected manifest hash, producer, source commit, version, inventory, archive sizes and hashes against a supplied directory. The fixture suite exercises mismatched manifest hashes, commits, archive bytes and inventories. This comparison does not authenticate the manifest or bind the hashes to a trusted build, and the archive inventory manifest is not a release sign-off. Neither script is wired to a publication step; validation must be integrated with trusted provenance and the exact-byte publisher before the denial can be removed.
+`Test-Net11ManifestArtifacts.ps1` compares the manifest hash, producer, source commit, version, inventory, archive sizes, and archive hashes against the validated build outputs. The release publisher invokes it before publishing and checks each archive hash again before pushing that archive. The manifest's expected hash and source identity come from the validated build job.
 
-The shared `_package.yml` invokes an unconditional temporary publication block before its push step for the six recovery repositories. A matching tag cannot publish the cohort until the block is replaced by the complete, tested exact-artifact and graph release barrier. The block is intentionally not a successful release path. Publication is limited to version tag refs for all repositories; manually dispatching a branch containing `-v` does not publish. The guard checkout is pinned to an immutable commit and its six-denial and non-cohort fixtures run in standards CI. This protection only applies to callers using a revision that contains the guard; existing callers pinned elsewhere require separate review.
+`dotnet-ci.yml` routes enabled publication for **Utilities, Blazor, and TaxStationPro** to [`_net11-release.yml`](../../.github/workflows/_net11-release.yml) on stable `v*` version-tag pushes after the declaration gates pass. The validated workflow builds, tests, packs, validates the artifact inventory, and publishes the checked bytes. Its mock mode uses a local synthetic tag on a pull request and exercises the same publisher against a mock registry.
+
+The generic [`_package.yml`](../../.github/workflows/_package.yml) can produce artifacts for ordinary CI. Its publication guard denies the generic push for all six cohort repositories, including Hardware, MedShelf, and GoFishAnglers, which have no validated route here. Outside that cohort the generic workflow can publish on eligible version-tag refs. Branch refs are excluded. The guard and release protection apply to callers pinned to revisions that include them.
 
 Preserve prior immutable package identities for excluded or released consumers. Application deployment and physical qualification require separate authorization.

@@ -1,12 +1,6 @@
 name: Validate Workflows
 
-# This repository holds the shared CI workflows for every EagleViewEnt repo, so a
-# mistake here breaks all of them at once. Every workflow file is `workflow_call`
-# only, which means nothing in this repo self-tests: pull requests previously had
-# no checks at all and were merged on static review alone.
-#
-# This job is that missing gate. It parses every workflow and asserts the
-# invariants that a broken shared pipeline would violate.
+# Validate the shared workflows and starter templates before consumers adopt them.
 
 on:
   workflow_dispatch:
@@ -34,12 +28,12 @@ jobs:
           Import-Module powershell-yaml
 
           $failed = $false
-          $files = Get-ChildItem .github/workflows -Filter *.yml -File
-
-          if ($files.Count -eq 0) {
-            Write-Error "No workflow files found - the validation glob is wrong."
-            exit 1
+          $activeWorkflows = @(Get-ChildItem .github/workflows -Include *.yml,*.yaml -File -Recurse)
+          $templates = @(Get-ChildItem workflow-templates -Include *.yml,*.yaml -File -Recurse)
+          if ($activeWorkflows.Count -eq 0 -or $templates.Count -eq 0) {
+            throw 'Expected both reusable workflows and starter templates.'
           }
+          $files = $activeWorkflows + $templates
 
           foreach ($file in $files) {
             Write-Host "==> $($file.Name)"
@@ -62,7 +56,39 @@ jobs:
             foreach ($jobName in $doc.jobs.Keys) {
               $job = $doc.jobs[$jobName]
 
-              # Reusable-workflow callers have no steps of their own.
+              if ($job.uses -match '^(?:\./|\$/|EagleViewEnt/\.github/)\.github/workflows/') {
+                if ($job.uses -notmatch '^(?:\./\.github/workflows/(?<file>[^/@]+)|\$/\.github/workflows/(?<file>[^/@]+)|EagleViewEnt/\.github/\.github/workflows/(?<file>[^/@]+)@[^@]+)$') {
+                  Write-Host "    Invalid reusable workflow reference in job '${jobName}': $($job.uses)"
+                  $failed = $true
+                  continue
+                }
+
+                $calleePath = Join-Path '.github/workflows' $Matches.file
+                if (-not (Test-Path -LiteralPath $calleePath -PathType Leaf)) {
+                  Write-Host "    Missing reusable workflow in job '${jobName}': $calleePath"
+                  $failed = $true
+                  continue
+                }
+                $callee = ConvertFrom-Yaml (Get-Content -LiteralPath $calleePath -Raw)
+                if (-not $callee['on'].Contains('workflow_call')) {
+                  Write-Host "    Workflow $calleePath does not declare workflow_call."
+                  $failed = $true
+                  continue
+                }
+                $declaredInputs = $callee['on'].workflow_call.inputs
+                foreach ($inputName in $job.with.Keys) {
+                  if (-not $declaredInputs -or -not $declaredInputs.Contains($inputName)) {
+                    Write-Host "    Unknown input '$inputName' in job '$jobName' for $calleePath."
+                    $failed = $true
+                  }
+                }
+                foreach ($inputName in $declaredInputs.Keys) {
+                  if ($declaredInputs[$inputName].required -eq $true -and (-not $job.with -or -not $job.with.Contains($inputName))) {
+                    Write-Host "    Missing required input '$inputName' in job '$jobName' for $calleePath."
+                    $failed = $true
+                  }
+                }
+              }
               if (-not $job.steps) { continue }
 
               $stepNames = @($job.steps | ForEach-Object { $_.name })
@@ -99,7 +125,7 @@ jobs:
               }
             }
 
-            if ($file.Name -eq '_package.yml') {
+            if ($file.Name -eq '_package.yml' -and $file -in $activeWorkflows) {
               $steps = @($doc.jobs.package.steps)
               $names = @($steps | ForEach-Object { $_.name })
               $checkout = [array]::IndexOf($names, 'Checkout cohort publication guard')
@@ -127,7 +153,8 @@ jobs:
 
           Write-Host ""
           Write-Host "All $($files.Count) workflow file(s) valid."
-          & .\scripts\Test-Net11ReleaseRoutingFixtures.ps1
+          & ./scripts/Test-SharedCiFixtures.ps1
+          & ./scripts/Test-Net11ReleaseRoutingFixtures.ps1
 
   publisher-fixtures:
     name: Validate release publisher fixtures
