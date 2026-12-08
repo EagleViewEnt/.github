@@ -44,7 +44,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: EagleViewEnt/.github
-          ref: 37db54c14d952df7a6f850f6b69c0c8d92a0fb60
+          ref: 801cf8e08055ce06eb3d919ef9fb5d5b98a5c1e9
           path: standards
           persist-credentials: false
       - name: Setup .NET 11
@@ -139,7 +139,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: EagleViewEnt/.github
-          ref: 37db54c14d952df7a6f850f6b69c0c8d92a0fb60
+          ref: 801cf8e08055ce06eb3d919ef9fb5d5b98a5c1e9
           path: standards
           persist-credentials: false
       - name: Download validated artifacts
@@ -233,7 +233,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: EagleViewEnt/.github
-          ref: 37db54c14d952df7a6f850f6b69c0c8d92a0fb60
+          ref: 801cf8e08055ce06eb3d919ef9fb5d5b98a5c1e9
           path: standards
           persist-credentials: false
       - name: Setup .NET 11
