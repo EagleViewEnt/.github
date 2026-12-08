@@ -97,7 +97,7 @@ jobs:
           $argsForRelease = @{ RepositoryRoot=$product; ReleaseDirectory=$release; Version=$version; SourceCommit=$commit; Ref=$ref; EventName=$eventName; Repository=$env:SOURCE_REPOSITORY; DefaultBranch=$env:DEFAULT_BRANCH }
           if ($producer -eq 'TaxStationPro') {
             $argsForRelease.ApprovedBaselinePath = Join-Path $standards 'configuration\net11-taxstationpro-baseline.json'
-            $argsForRelease.ApprovedBaselineSha256 = '7452E5BD43E9368E235AABEB64EA8D2E6FF4A0BEF2D300EDB3A30518923F4D68'
+            $argsForRelease.ApprovedBaselineSha256 = '92481F260FBB50EF16DD3EBB4A7321CDA5F8F4A52CAD9AC8280BF81B3B1C5361'
             & (Join-Path $standards 'scripts\Invoke-TaxStationProReleaseBuild.ps1') @argsForRelease
           } else {
             $parts = @($version.Split('.') | ForEach-Object { [uint32]$_ })
@@ -170,7 +170,7 @@ jobs:
           if ($env:PRODUCER -eq 'TaxStationPro') {
             $arguments.NoSymbols = $true
             $arguments.ApprovedBaselinePath = Join-Path $standards 'configuration\net11-taxstationpro-baseline.json'
-            $arguments.ApprovedBaselineSha256 = '7452E5BD43E9368E235AABEB64EA8D2E6FF4A0BEF2D300EDB3A30518923F4D68'
+            $arguments.ApprovedBaselineSha256 = '92481F260FBB50EF16DD3EBB4A7321CDA5F8F4A52CAD9AC8280BF81B3B1C5361'
           } else {
             $arguments.SymbolManifestPath = Join-Path $release 'symbols.json'
             $arguments.SymbolManifestSha256 = $env:SYMBOL_SHA256
@@ -270,7 +270,7 @@ jobs:
           if ($env:PRODUCER -eq 'TaxStationPro') {
             $arguments.NoSymbols = $true
             $arguments.ApprovedBaselinePath = Join-Path $standards 'configuration\net11-taxstationpro-baseline.json'
-            $arguments.ApprovedBaselineSha256 = '7452E5BD43E9368E235AABEB64EA8D2E6FF4A0BEF2D300EDB3A30518923F4D68'
+            $arguments.ApprovedBaselineSha256 = '92481F260FBB50EF16DD3EBB4A7321CDA5F8F4A52CAD9AC8280BF81B3B1C5361'
           } else {
             $arguments.SymbolManifestPath = Join-Path $release 'symbols.json'
             $arguments.SymbolManifestSha256 = $env:SYMBOL_SHA256
