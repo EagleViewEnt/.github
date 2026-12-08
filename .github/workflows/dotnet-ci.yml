@@ -82,7 +82,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: EagleViewEnt/.github
-          ref: 74f13c50b4c928d18cd33fb2d1430d08b8b0395a
+          ref: c6367de582ef83e10f33053935e598f62ad0b6ae
           path: standards
 
       - name: Setup .NET 11
