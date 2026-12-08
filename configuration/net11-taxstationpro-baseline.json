@@ -66,12 +66,12 @@
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.RazorComponents",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.UI",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
@@ -164,12 +164,12 @@
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.RazorComponents",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.UI",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
@@ -307,17 +307,17 @@
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.Authentication",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.RazorComponents",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.UI",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
@@ -444,12 +444,12 @@
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.RazorComponents",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.UI",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
@@ -588,12 +588,12 @@
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.RazorComponents",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.UI",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
@@ -686,12 +686,12 @@
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.RazorComponents",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.UI",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
@@ -775,12 +775,12 @@
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.RazorComponents",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.UI",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
@@ -851,12 +851,12 @@
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.RazorComponents",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.UI",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
@@ -933,17 +933,17 @@
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.Authentication",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.RazorComponents",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.UI",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
@@ -1081,17 +1081,17 @@
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.Authentication",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.RazorComponents",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.UI",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
@@ -1187,12 +1187,12 @@
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.RazorComponents",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.UI",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
@@ -1307,12 +1307,12 @@
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.RazorComponents",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.UI",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
@@ -1431,12 +1431,12 @@
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.RazorComponents",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.UI",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
@@ -1569,12 +1569,12 @@
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.RazorComponents",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.UI",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
@@ -1726,12 +1726,12 @@
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.RazorComponents",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.UI",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
@@ -1894,12 +1894,12 @@
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.RazorComponents",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.UI",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
@@ -1993,17 +1993,17 @@
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.Authentication",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.RazorComponents",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.UI",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
@@ -2157,12 +2157,12 @@
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.RazorComponents",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.UI",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
@@ -2310,12 +2310,12 @@
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.RazorComponents",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.UI",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
@@ -2441,12 +2441,12 @@
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.RazorComponents",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.UI",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
@@ -2560,12 +2560,12 @@
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.RazorComponents",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.UI",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
@@ -2655,17 +2655,17 @@
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.Authentication",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.RazorComponents",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.UI",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
@@ -2766,12 +2766,12 @@
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.RazorComponents",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.UI",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
@@ -2850,12 +2850,12 @@
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.RazorComponents",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.UI",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
@@ -2936,12 +2936,12 @@
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.RazorComponents",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
           "id": "EagleViewEnt.Blazor.UI",
-          "version": "6.0.6.4"
+          "version": "6.0.6.5"
         },
         {
           "tfm": "net11.0-windows7.0",
