@@ -1,15 +1,5 @@
-# Authenticate GitHub Packages
+# Shared GitHub Actions Workflows
 
-This GitHub Action handles authentication for GitHub Packages.
+Use [`dotnet-ci.yml`](dotnet-ci.yml) for new consumers. [`reusable-dotnet-ci.yml`](reusable-dotnet-ci.yml) forwards existing callers to the same CI and release policy.
 
-## Usage
-
-TODO: Add usage instructions
-
-## Inputs
-
-TODO: Document inputs
-
-## Outputs
-
-TODO: Document outputs
+The underscore-prefixed workflows implement individual jobs. [Caller instructions](../../docs/SHARED_WORKFLOWS.md) · [Release operator workflow](../../docs/DotNet11-Migration/Operator-Workflow.md)

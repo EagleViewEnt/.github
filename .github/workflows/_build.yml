@@ -113,23 +113,28 @@ jobs:
           "path=$($chosen.Name)" >> $env:GITHUB_OUTPUT
 
       - name: Restore dependencies
+        id: restore
         shell: pwsh
+        env:
+          SOLUTION_PATH: ${{ steps.sln.outputs.path }}
+          BUILD_CONFIGURATION: ${{ inputs.build-config }}
+          BUILD_PROJECTS: ${{ inputs.filter-projects }}
+          TEST_PROJECTS: ${{ inputs.test-filter-projects }}
         run: |
-          dotnet restore "${{ steps.sln.outputs.path }}"
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $projects = @(ConvertFrom-Json -InputObject $env:BUILD_PROJECTS)
+          if ($projects.Count -eq 0) {
+            $targets = @($env:SOLUTION_PATH)
+          } else {
+            # Tests run with --no-build and can be selected independently of build projects.
+            $testProjects = @(ConvertFrom-Json -InputObject $env:TEST_PROJECTS)
+            $targets = @(($projects + $testProjects) | Select-Object -Unique)
+          }
 
-          # Incremental builds can select a test project whose helper project is not
-          # included in the solution. Restore every repository project explicitly so
-          # project.references and helper projects have project.assets.json as well.
-          Get-ChildItem -Recurse -Filter *.csproj -File |
-            Where-Object { $_.FullName -notmatch '\\(bin|obj)\\' } |
-            ForEach-Object {
-              dotnet restore $_.FullName
-              if ($LASTEXITCODE -ne 0) {
-                Write-Error "Restore failed for: $($_.FullName)"
-                exit $LASTEXITCODE
-              }
-            }
+          foreach ($target in $targets) {
+            dotnet restore "$target" "-p:Configuration=$env:BUILD_CONFIGURATION"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          "targets=$(ConvertTo-Json -InputObject $targets -Compress)" >> $env:GITHUB_OUTPUT
 
       # A test project missing from the solution is never built and never run, so it
       # rots silently while CI stays green - coverage that appears to exist but does
@@ -147,45 +152,14 @@ jobs:
 
       - name: Build
         shell: pwsh
+        env:
+          BUILD_TARGETS: ${{ steps.restore.outputs.targets }}
+          BUILD_CONFIGURATION: ${{ inputs.build-config }}
         run: |
-          $filterProjects = '${{ inputs.filter-projects }}'
-          $testProjects = '${{ inputs.test-filter-projects }}'
-
-          if ($filterProjects -and $filterProjects -ne '[]') {
-            Write-Host "⚡ Incremental Build Mode"
-            Write-Host "Building specific projects only..."
-            Write-Host ""
-
-            $projects = @($filterProjects | ConvertFrom-Json)
-
-            # The test step runs with --no-build, so anything it intends to execute must
-            # be compiled here. Test projects are not necessarily in the changed set:
-            # changing a source project selects its associated test project for testing
-            # without adding it to filter-projects.
-            if ($testProjects -and $testProjects -ne '[]') {
-              $projects += @($testProjects | ConvertFrom-Json)
-            }
-
-            $projects = @($projects | Select-Object -Unique)
-
-            foreach ($project in $projects) {
-              Write-Host "🔨 Restoring and building: $project"
-              dotnet restore "$project"
-              if ($LASTEXITCODE -ne 0) {
-                Write-Error "Restore failed for: $project"
-                exit $LASTEXITCODE
-              }
-              dotnet build "$project" --no-restore --configuration ${{ inputs.build-config }}
-
-              if ($LASTEXITCODE -ne 0) {
-                Write-Error "Build failed for: $project"
-                exit $LASTEXITCODE
-              }
-            }
-          } else {
-            Write-Host "🚀 Full Build Mode"
-            Write-Host "Building entire solution..."
-            dotnet build "${{ steps.sln.outputs.path }}" --no-restore --configuration ${{ inputs.build-config }}
+          $targets = ConvertFrom-Json -InputObject $env:BUILD_TARGETS
+          foreach ($target in $targets) {
+            dotnet build "$target" --no-restore --configuration $env:BUILD_CONFIGURATION
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
 
       # Generated assets (CSS bundles, minified JS) are build-owned in some repos, so a
@@ -205,59 +179,40 @@ jobs:
       - name: Run tests
         if: inputs.run-tests == 'true'
         shell: pwsh
+        env:
+          BUILD_PROJECTS: ${{ inputs.filter-projects }}
+          TEST_PROJECTS: ${{ inputs.test-filter-projects }}
+          SOLUTION_PATH: ${{ steps.sln.outputs.path }}
+          BUILD_CONFIGURATION: ${{ inputs.build-config }}
+          ENABLE_COVERAGE: ${{ inputs.code-coverage }}
         run: |
-          $filterProjects = '${{ inputs.test-filter-projects }}'
-          $buildFilter = '${{ inputs.filter-projects }}'
-
-          # xunit v3 and other Microsoft.Testing.Platform runners do not support the
-          # VSTest data collector, and fail with "Zero tests ran" if given --collect.
-          # Repos opt in to MTP through the runner setting in global.json, so detect
-          # that and pass the equivalent native coverage switches instead.
-          $coverageArgs = @('--collect:XPlat Code Coverage')
-
-          if (Test-Path './global.json') {
-            $runner = (Get-Content './global.json' -Raw | ConvertFrom-Json).test.runner
-            if ($runner -eq 'Microsoft.Testing.Platform') {
-              Write-Host "Detected Microsoft.Testing.Platform runner; using native coverage."
-              $coverageArgs = @('--coverage', '--coverage-output-format', 'cobertura')
-            }
+          $runner = $env:DOTNET_TEST_RUNNER
+          if (-not $runner -and (Test-Path -LiteralPath './global.json')) {
+            $runner = (Get-Content -LiteralPath './global.json' -Raw | ConvertFrom-Json).test.runner
+          }
+          $usesMtp = $runner -eq 'Microsoft.Testing.Platform'
+          $coverageArgs = @()
+          if ($env:ENABLE_COVERAGE -eq 'true') {
+            $coverageArgs = @(if ($usesMtp) {
+              '--coverage', '--coverage-output-format', 'cobertura'
+            } else {
+              '--collect:XPlat Code Coverage'
+            })
           }
 
-          if ($buildFilter -and $buildFilter -ne '[]') {
-            Write-Host "⚡ Incremental Test Mode"
-            Write-Host ""
-
-            $projects = @($filterProjects | ConvertFrom-Json)
-
-            if ($projects.Count -eq 0) {
-              Write-Host "ℹ️ No test projects in changed set. Skipping tests."
-              exit 0
-            }
-
-            Write-Host "🧪 Running tests for $($projects.Count) project(s)"
-            Write-Host ""
-
-            foreach ($project in $projects) {
-              Write-Host "▶️ Testing: $project"
-              dotnet test "$project" `
-                --configuration ${{ inputs.build-config }} `
-                --no-build `
-                --verbosity normal `
-                @coverageArgs
-
-              if ($LASTEXITCODE -ne 0) {
-                Write-Error "Tests failed for: $project"
-                exit $LASTEXITCODE
-              }
-            }
+          $buildProjects = @(ConvertFrom-Json -InputObject $env:BUILD_PROJECTS)
+          if ($buildProjects.Count -eq 0) {
+            $targets = @($env:SOLUTION_PATH)
+            $mtpTargetKind = '--solution'
           } else {
-            Write-Host "🚀 Full Test Mode"
-            Write-Host "Testing entire solution..."
-            dotnet test "${{ steps.sln.outputs.path }}" `
-              --configuration ${{ inputs.build-config }} `
-              --no-build `
-              --verbosity normal `
-              @coverageArgs
+            $targets = @(ConvertFrom-Json -InputObject $env:TEST_PROJECTS)
+            $mtpTargetKind = '--project'
+          }
+
+          foreach ($target in $targets) {
+            $targetArgs = if ($usesMtp) { @($mtpTargetKind, $target) } else { @($target, '--verbosity', 'normal') }
+            dotnet test @targetArgs --configuration $env:BUILD_CONFIGURATION --no-build @coverageArgs
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
 
       - name: Upload coverage reports
